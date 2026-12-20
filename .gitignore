@@ -1,0 +1,16 @@
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+
+# Local agent / tooling state
+.beads/
+.opencode/
+.agents/
+.claude/
+.codex/
+AGENTS.md
+CLAUDE.md
+.DS_Store

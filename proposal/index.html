@@ -1,0 +1,3002 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="theme-color-meta" content="#fbf8f5">
+<script>
+(function () {
+  try {
+    var stored = localStorage.getItem('ds-theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var mode = stored === 'light' || stored === 'dark' ? stored : 'system';
+    var dark = mode === 'dark' || (mode === 'system' && prefersDark);
+    var root = document.documentElement;
+    root.dataset.themeMode = mode;
+    root.classList.toggle('dark', dark);
+    var meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) {
+      meta.setAttribute('content', mode === 'system' ? 'light dark' : mode);
+    }
+    var tc = document.getElementById('theme-color-meta');
+    if (tc) tc.setAttribute('content', dark ? '#241a2e' : '#fbf8f5');
+  } catch (e) {}
+})();
+</script>
+<title>Origin Index — Find your origin</title>
+<meta name="description" content="Origin Index is a pocket field guide to every 2024 D&D background and origin feat: abilities, feats, skills, and tools in one searchable reference.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ff708f'/%3E%3C/svg%3E">
+<style>
+/**
+ * DO NOT EDIT. Generated from tokens/tokens.json via Style Dictionary v4.
+ * Rebuild with: npm run tokens:build
+ * Source of truth: tokens/tokens.json (DTCG format).
+ */
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --accent-100: #ffdbe4; /** Softest tint. Light-mode accent-soft background. */
+  --accent-200: #ffb3c6; /** Pale pink. Dark-mode accent-strong (hover fill and text); passes AA on dark paper. */
+  --accent-300: #ff708f; /** Coral core. Primary accent fill both modes; plum text on top passes AA. */
+  --accent-400: #f06085; /** Deep coral. Amp step for the accent knob; plum text on top still passes AA. */
+  --accent-500: #b81f4d; /** Mid berry. Text-safe on light paper and on accent-soft. */
+  --accent-600: #9c1743; /** Deep berry. Text-safe on light paper and on accent-soft. */
+  --accent-700: #7a0e35; /** Darkest berry. Light-mode accent-strong: hover fill (cream text on top) and text on paper or soft. */
+  --accent-800: #57233a; /** Deep plum-rose. Dark-mode accent-soft background. */
+  --data-deep-periwinkle: #3f57b8; /** Deep periwinkle. Light-mode data-2 value; categorical series 2 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
+  --data-light-periwinkle: #a9bbff; /** Light periwinkle. Dark-mode data-2 value; categorical series 2 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
+  --data-deep-mint: #0e6a55; /** Deep mint. Light-mode data-3 value; categorical series 3 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
+  --data-light-mint: #7fe6cb; /** Light mint. Dark-mode data-3 value; categorical series 3 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
+  --border-hairline: 1px; /** Quiet borders, fields, overlays, table chrome. */
+  --border-punch: 2px; /** Default voice borders (Button, Card, Badge). */
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; /** Body text and UI. Fontsource registers the variable family as Inter Variable. */
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif; /** Headlines and display text. Fontsource registers the variable family as Bricolage Grotesque Variable. */
+  --ink-50: #fbf8f5; /** Dark-mode primary text. */
+  --ink-300: #c4b3cc; /** Dark-mode secondary (muted) text. */
+  --ink-500: #6b5a78; /** Light-mode secondary (muted) text. Passes AA on cream paper. */
+  --ink-900: #30203a; /** Light-mode primary text. Plum ink. */
+  --line: #e3d2cc; /** Quiet border on cream paper. */
+  --motion-duration-fast: 100ms; /** Micro transitions: color, border-color, background-color, focus feedback. */
+  --motion-duration-base: 150ms; /** Lift/press transitions: transform and box-shadow. */
+  --motion-duration-slow: 250ms; /** Reveals: tooltip opacity/transform and similar entrances. */
+  --motion-ease-out: cubic-bezier(0.2, 0, 0, 1); /** Ease-out curve for entrances and interactive feedback. */
+  --motion-ease-in: cubic-bezier(0.3, 0, 1, 1); /** Ease-in curve reserved for exits and dismissals (future v1.2 components). */
+  --paper-50: #fbf8f5; /** Light-mode page background. Warm cream. */
+  --paper-100: #ffffff; /** Light-mode raised surface (cards, slabs). */
+  --paper-800: #332539; /** Dark-mode raised surface (cards, slabs). */
+  --paper-900: #241a2e; /** Dark-mode page background. Deep plum. */
+  --radius-card: 8px; /** Cards and default interactive surfaces. Quiet voice. */
+  --radius-pill: 100px; /** Pills, badges, toggle tracks. Effectively fully round. */
+  --radius-punch: 12px; /** Punch-voice card radius. */
+  --radius-slab: 16px; /** Large panels and feature slabs. */
+  --radius-sm: 4px; /** Small controls, chips, focus details. */
+  --shadow-soft: 0px 8px 24px -8px #1c140ccc; /** Lifted quiet surfaces, modal panels, popovers. */
+  --support-1-soft: #dde5fd; /** Periwinkle tint. Plum text on top passes AA both modes. */
+  --support-1-solid: #7894ed; /** Periwinkle fill. Plum text on top passes AA both modes. */
+  --support-2-soft: #d3f5e8; /** Mint tint. Plum text on top passes AA both modes. */
+  --support-2-solid: #66dfbf; /** Mint fill. Plum text on top passes AA both modes. */
+  --status-error-soft-light: #fbe4e0; /** Light-mode error tint. status-error-strong text on top passes AA. */
+  --status-error-strong-light: #9f2a24; /** Light-mode error text/border. Passes AA on paper, paper-raised, and status-error-soft. */
+  --status-error-fill-light: #c0392b; /** Light-mode solid error fill. Reserved for the final confirmation step; paper text on top passes AA. */
+  --status-warning-soft-light: #fbf0d2; /** Light-mode warning tint. status-warning-strong text on top passes AA. */
+  --status-warning-strong-light: #7a5200; /** Light-mode warning text/border; warning is never used for errors. */
+  --status-error-soft-dark: #4b2524; /** Dark-mode error tint. status-error-strong text on top passes AA. */
+  --status-error-strong-dark: #ffb4a8; /** Dark-mode error text/border. Passes AA on paper, paper-raised, and status-error-strong. */
+  --status-error-fill-dark: #ff8a7a; /** Dark-mode solid error fill. Reserved for the final confirmation step; paper text on top passes AA. */
+  --status-warning-soft-dark: #46351a; /** Dark-mode warning tint. status-warning-strong text on top passes AA. */
+  --status-warning-strong-dark: #f2c96d; /** Dark-mode warning text/border. Passes AA on paper, paper-raised, and status-warning-soft. */
+  --type-display-size: clamp(2.5rem, 1.95rem + 2.7vw, 4rem);
+  --type-display-weight: 700;
+  --type-display-leading: 1.05;
+  --type-display-tracking: -0.02em;
+  --type-h1-size: clamp(1.75rem, 1.55rem + 0.95vw, 2.25rem);
+  --type-h1-weight: 700;
+  --type-h1-leading: 1.15;
+  --type-h1-tracking: -0.015em;
+  --type-h2-size: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --type-h2-weight: 700;
+  --type-h2-leading: 1.2;
+  --type-h2-tracking: -0.01em;
+  --type-h3-size: 1.125rem;
+  --type-h3-weight: 700;
+  --type-h3-leading: 1.3;
+  --type-h3-tracking: -0.005em;
+  --type-body-size: 1rem;
+  --type-body-weight: 400;
+  --type-body-leading: 1.6;
+  --type-body-tracking: 0;
+  --type-body-sm-size: 0.875rem;
+  --type-body-sm-weight: 400;
+  --type-body-sm-leading: 1.55;
+  --type-body-sm-tracking: 0;
+  --type-caption-size: 0.75rem;
+  --type-caption-weight: 400;
+  --type-caption-leading: 1.4;
+  --type-caption-tracking: 0;
+  --type-eyebrow-size: 0.75rem;
+  --type-eyebrow-weight: 600;
+  --type-eyebrow-leading: 1.4;
+  --type-eyebrow-tracking: 0.06em;
+  --measure-prose: 65ch;
+  --measure-lede: 55ch;
+  --layout-breakpoint-sm: 40rem;
+  --layout-breakpoint-md: 56rem;
+  --layout-breakpoint-lg: 72rem;
+  --layout-container-page: 72rem;
+  --layout-container-narrow: 44rem;
+  --layout-container-form: 28rem;
+  --layout-gutter: clamp(1rem, 3vw, 2rem);
+  --layout-section: clamp(2.5rem, 6vw, 4rem);
+  --layout-section-compact: clamp(1.5rem, 3vw, 2.5rem);
+  --data-1: var(--accent-700); /** Categorical series 1 (berry) for charts. Use in fixed order with data-2 and data-3, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 10.22:1 and paper-raised 10.82:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-2: var(--data-deep-periwinkle); /** Categorical series 2 (deep periwinkle) for charts. Use in fixed order with data-1 and data-3, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 6.08:1 and paper-raised 6.43:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-3: var(--data-deep-mint); /** Categorical series 3 (deep mint) for charts. Use in fixed order with data-1 and data-2, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 6.18:1 and paper-raised 6.54:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-neutral: var(--ink-500); /** Neutral series for Other, totals, and unclassified values in charts. On paper 5.91:1 and paper-raised 6.25:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-1: var(--accent-500); /** Sequential coral step 1 (low) for ordered values. Light mode: higher values are darker. On paper 5.94:1 and paper-raised 6.29:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-2: var(--accent-600); /** Sequential coral step 2 for ordered values. Light mode: higher values are darker. On paper 7.58:1 and paper-raised 8.02:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-3: var(--accent-700); /** Sequential coral step 3 for ordered values. Light mode: higher values are darker. On paper 10.22:1 and paper-raised 10.82:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-4: var(--accent-800); /** Sequential coral step 4 (high) for ordered values. Light mode: higher values are darker. On paper 11.63:1 and paper-raised 12.30:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --motion-duration: var(--motion-duration-base); /** Deprecated legacy alias for motion-duration-base. Kept through v1.x; new code uses the explicit scale. */
+  --motion-ease: var(--motion-ease-out); /** Deprecated legacy alias for motion-ease-out. Kept through v1.x; new code uses the explicit scale. */
+  --accent: var(--accent-300); /** Accent fills. ACCENT KNOB: point at accent 400 to amp, accent 200 to tone. */
+  --accent-ink: var(--ink-900); /** Text on solid accent fills. */
+  --accent-soft: var(--accent-100); /** Tinted accent background with accent-strong text on top. */
+  --accent-strong: var(--accent-700); /** Accent hover fill (cream text on top) and accent text on paper. Darker than the Wave 4 preview value so resting and hover both pass AA. */
+  --border: var(--line); /** Quiet borders and dividers. */
+  --ink: var(--ink-900); /** Primary text. */
+  --muted: var(--ink-500); /** Secondary text. */
+  --paper: var(--paper-50); /** Page background. */
+  --paper-raised: var(--paper-100); /** Raised surfaces (cards, slabs). */
+  --support-1: var(--support-1-solid); /** Periwinkle fill. Pair with accent-ink text. */
+  --support-1-soft: var(--support-1-soft); /** Periwinkle tint. Pair with accent-ink text. */
+  --support-2: var(--support-2-solid); /** Mint fill. Pair with accent-ink text. */
+  --support-2-soft: var(--support-2-soft); /** Mint tint. Pair with accent-ink text. */
+  --status-error-soft: var(--status-error-soft-light); /** Light-mode error tint background; pair with status-error-strong text/title. */
+  --status-error-strong: var(--status-error-strong-light); /** Light-mode error text/border (fields, summaries, danger outline, menu danger). */
+  --status-error: var(--status-error-fill-light); /** Light-mode solid error fill; final confirmation steps only, paper text on top. */
+  --status-warning-soft: var(--status-warning-soft-light); /** Light-mode warning tint background; pair with status-warning-strong text. */
+  --status-warning-strong: var(--status-warning-strong-light); /** Light-mode warning text/border; warning is never used for errors. */
+  --status-success-soft: var(--support-2-soft); /** Success tint aliasing primitive support-2-soft (mint). Pair with accent-ink text + icon + status word. */
+  --status-info-soft: var(--support-1-soft); /** Info tint aliasing primitive support-1-soft (periwinkle). Pair with accent-ink text + icon + status word. */
+}
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+.dark {
+  --line: #4a3a56; /** Quiet border on dark plum paper. */
+  --data-1: var(--accent-200); /** Categorical series 1 (berry) for charts. Use in fixed order with data-2 and data-3, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 9.92:1 and paper-raised 8.55:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-2: var(--data-light-periwinkle); /** Categorical series 2 (light periwinkle) for charts. Use in fixed order with data-1 and data-3, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 8.90:1 and paper-raised 7.67:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-3: var(--data-light-mint); /** Categorical series 3 (light mint) for charts. Use in fixed order with data-1 and data-2, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 11.16:1 and paper-raised 9.62:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-neutral: var(--ink-300); /** Neutral series for Other, totals, and unclassified values in charts. On paper 8.45:1 and paper-raised 7.28:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-1: var(--accent-400); /** Sequential coral step 1 (low) for ordered values. Dark mode: higher values are lighter. On paper 5.32:1 and paper-raised 4.59:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-2: var(--accent-300); /** Sequential coral step 2 for ordered values. Dark mode: higher values are lighter. On paper 6.31:1 and paper-raised 5.44:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-3: var(--accent-200); /** Sequential coral step 3 for ordered values. Dark mode: higher values are lighter. On paper 9.92:1 and paper-raised 8.55:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-4: var(--accent-100); /** Sequential coral step 4 (high) for ordered values. Dark mode: higher values are lighter. On paper 13.08:1 and paper-raised 11.27:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --accent: var(--accent-300); /** Accent fills. ACCENT KNOB: point at accent 200 to amp, accent 400 to tone. */
+  --accent-ink: var(--paper-900); /** Text on solid accent fills. */
+  --accent-soft: var(--accent-800); /** Tinted accent background with accent-strong text on top. */
+  --accent-strong: var(--accent-200); /** Accent hover fill (dark-plum text on top) and accent text on paper. */
+  --border: var(--line); /** Quiet borders and dividers. */
+  --ink: var(--ink-50); /** Primary text. */
+  --muted: var(--ink-300); /** Secondary text. */
+  --paper: var(--paper-900); /** Page background. */
+  --paper-raised: var(--paper-800); /** Raised surfaces (cards, slabs). */
+  --support-1: var(--support-1-solid); /** Periwinkle fill. Pair with accent-ink text. */
+  --support-1-soft: var(--support-1-soft); /** Periwinkle tint. Pair with accent-ink text. */
+  --support-2: var(--support-2-solid); /** Mint fill. Pair with accent-ink text. */
+  --support-2-soft: var(--support-2-soft); /** Mint tint. Pair with accent-ink text. */
+  --status-error-soft: var(--status-error-soft-dark); /** Dark-mode error tint background; pair with status-error-strong text/title. */
+  --status-error-strong: var(--status-error-strong-dark); /** Dark-mode error text/border (fields, summaries, danger outline, menu danger). */
+  --status-error: var(--status-error-fill-dark); /** Dark-mode solid error fill; final confirmation steps only, paper text on top. */
+  --status-warning-soft: var(--status-warning-soft-dark); /** Dark-mode warning tint background; pair with status-warning-strong text. */
+  --status-warning-strong: var(--status-warning-strong-dark); /** Dark-mode warning text/border; warning is never used for errors. */
+  --status-success-soft: var(--support-2-soft); /** Success tint aliasing primitive support-2-soft (mint). Pair with accent-ink text + icon + status word. */
+  --status-info-soft: var(--support-1-soft); /** Info tint aliasing primitive support-1-soft (periwinkle). Pair with accent-ink text + icon + status word. */
+}
+</style>
+<style>
+/* ============ Fonts (local) ============ */
+@font-face { font-family: 'Bricolage Grotesque Variable'; font-style: normal; font-display: swap; font-weight: 200 800; src: url('./assets/fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Inter Variable'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('./assets/fonts/inter-latin-wght-normal.woff2') format('woff2-variations'); }
+
+/* ============ Base ============ */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  scroll-padding-top: 5rem;
+}
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-leading);
+  color: var(--ink);
+  background-color: var(--paper);
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--type-h1-size); font-weight: var(--type-h1-weight); line-height: var(--type-h1-leading); letter-spacing: var(--type-h1-tracking); }
+h2 { font-size: var(--type-h2-size); font-weight: var(--type-h2-weight); line-height: var(--type-h2-leading); letter-spacing: var(--type-h2-tracking); }
+h3 { font-size: var(--type-h3-size); font-weight: var(--type-h3-weight); line-height: var(--type-h3-leading); letter-spacing: var(--type-h3-tracking); }
+p { margin: 0; }
+ul, ol { margin: 0; }
+a { color: var(--accent-strong); }
+main { display: block; }
+main:focus, .view h1:focus { outline: none; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.icon {
+  width: 1em; height: 1em;
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: -0.125em;
+}
+.icon--lg { width: 1.5rem; height: 1.5rem; vertical-align: middle; }
+
+/* ============ Type roles & layout primitives ============ */
+.ds-type-display {
+  font-family: var(--font-display);
+  font-size: var(--type-display-size);
+  font-weight: var(--type-display-weight);
+  line-height: var(--type-display-leading);
+  letter-spacing: var(--type-display-tracking);
+  text-wrap: balance;
+}
+.ds-type-h1 { font-family: var(--font-display); font-size: var(--type-h1-size); font-weight: var(--type-h1-weight); line-height: var(--type-h1-leading); letter-spacing: var(--type-h1-tracking); }
+.ds-type-h2 { font-family: var(--font-display); font-size: var(--type-h2-size); font-weight: var(--type-h2-weight); line-height: var(--type-h2-leading); letter-spacing: var(--type-h2-tracking); }
+.ds-type-h3 { font-family: var(--font-display); font-size: var(--type-h3-size); font-weight: var(--type-h3-weight); line-height: var(--type-h3-leading); letter-spacing: var(--type-h3-tracking); }
+.ds-type-body { font-size: var(--type-body-size); font-weight: var(--type-body-weight); line-height: var(--type-body-leading); }
+.ds-type-body-sm { font-size: var(--type-body-sm-size); font-weight: var(--type-body-sm-weight); line-height: var(--type-body-sm-leading); }
+.ds-type-caption { font-size: var(--type-caption-size); font-weight: var(--type-caption-weight); line-height: var(--type-caption-leading); }
+.ds-type-eyebrow {
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ds-measure-prose { max-width: var(--measure-prose); }
+.ds-measure-lede { max-width: var(--measure-lede); }
+.ds-container {
+  width: 100%;
+  max-width: var(--layout-container-page);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+.ds-section { padding-block: var(--layout-section); }
+.ds-section--compact { padding-block: var(--layout-section-compact); }
+.ds-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.ds-grid { display: grid; gap: var(--layout-gutter); }
+
+/* ============ Focus & skip link ============ */
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+.ds-skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 50;
+  transform: translateY(-300%);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out);
+}
+.ds-skip-link:focus { transform: none; }
+
+/* ============ Buttons ============ */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    transform var(--motion-duration-base) var(--motion-ease-out),
+    background-color var(--motion-duration-fast) var(--motion-ease-out),
+    border-color var(--motion-duration-fast) var(--motion-ease-out),
+    box-shadow var(--motion-duration-base) var(--motion-ease-out),
+    color var(--motion-duration-fast) var(--motion-ease-out);
+}
+.ds-btn__icon { width: 16px; height: 16px; flex: 0 0 auto; }
+.ds-btn--primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--ink);
+}
+.ds-btn--primary:hover {
+  background: var(--accent-strong);
+  color: var(--paper);
+  transform: translateY(-1px);
+}
+.ds-btn--secondary {
+  background: var(--paper-raised);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.ds-btn--secondary:hover {
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+  transform: translateY(-1px);
+}
+.ds-btn--outline {
+  background: transparent;
+  color: var(--accent-strong);
+  border-color: var(--ink);
+}
+.ds-btn--outline:hover { background: var(--accent-soft); }
+.ds-btn--sm { padding: 0.375rem 0.75rem; font-size: var(--type-body-sm-size); min-height: 2.75rem; }
+.ds-btn--md { padding: 0.5625rem 1.125rem; font-size: var(--type-body-sm-size); min-height: 2.75rem; }
+.ds-btn--lg { padding: 0.75rem 1.5rem; font-size: var(--type-body-size); min-height: 2.75rem; }
+.ds-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.ds-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.ds-btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+[data-voice="quiet"] .ds-btn {
+  border-width: var(--border-hairline);
+  box-shadow: none;
+}
+[data-voice="quiet"] .ds-btn--primary { border-color: transparent; }
+[data-voice="quiet"] .ds-btn--secondary { border-color: var(--border); }
+[data-voice="quiet"] .ds-btn--outline { border-color: var(--accent-strong); }
+[data-voice="quiet"] .ds-btn:active { transform: none; box-shadow: none; }
+.ds-link {
+  color: var(--accent-strong);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ds-link:hover { color: var(--ink); }
+
+/* ============ Cards & badges ============ */
+.ds-card {
+  background: var(--paper-raised);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-punch);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 1.25rem;
+  color: var(--ink);
+}
+[data-voice="quiet"] .ds-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.ds-lift {
+  transition:
+    transform var(--motion-duration-base) var(--motion-ease-out),
+    box-shadow var(--motion-duration-base) var(--motion-ease-out);
+}
+.ds-lift:hover { transform: translateY(-1px); box-shadow: var(--shadow-soft); }
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1875rem 0.625rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  font-size: var(--type-caption-size);
+  font-weight: 600;
+  line-height: 1.4;
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+.source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: var(--type-caption-size);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: normal;
+}
+.source-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--source-color, var(--data-neutral));
+  flex: 0 0 auto;
+}
+/* Source and category color roles (spine / dot only; names always printed) */
+[data-source="phb"] { --source-color: var(--data-1); }
+[data-source="hof"] { --source-color: var(--data-2); }
+[data-source="fota"] { --source-color: var(--data-3); }
+[data-cat="general"] { --source-color: var(--data-1); }
+[data-cat="faction"] { --source-color: var(--data-2); }
+[data-cat="dragonmark"] { --source-color: var(--data-3); }
+
+/* ============ Form fields ============ */
+.ds-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.375rem; }
+.ds-field__label {
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  line-height: var(--type-body-sm-leading);
+  color: var(--ink);
+}
+.ds-field__control {
+  width: 100%;
+  padding: 0.5625rem 0.75rem;
+  min-height: 2.75rem;
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-card);
+  transition: border-color var(--motion-duration-fast) var(--motion-ease-out);
+}
+.ds-field__control:hover { border-color: var(--accent-strong); }
+.ds-field__control:focus { border-color: var(--accent-strong); }
+.ds-field__control:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
+.ds-field__control::placeholder { color: var(--muted); }
+.ds-field__control { -webkit-appearance: none; appearance: none; }
+input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+
+/* ============ Theme toggle ============ */
+.ds-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  min-height: 2.75rem;
+  padding: 0.1875rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-pill);
+  background: var(--paper-raised);
+}
+.ds-theme-toggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.ds-theme-toggle button:hover { color: var(--ink); }
+.ds-theme-toggle button:not([aria-pressed="true"]):hover { background: var(--paper); color: var(--ink); }
+.ds-theme-toggle button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+/* ============ Header ============ */
+.sitehead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+.sitehead__inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: var(--layout-container-page);
+  margin-inline: auto;
+  padding: 0.625rem var(--layout-gutter);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand__dot {
+  width: 0.875rem; height: 0.875rem;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  flex: 0 0 auto;
+}
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.sitehead__panel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+.sitehead__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  list-style: none;
+  padding: 0;
+}
+.sitehead__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--motion-duration-fast) var(--motion-ease-out), background-color var(--motion-duration-fast) var(--motion-ease-out);
+}
+.sitehead__links a:hover { color: var(--ink); background: var(--paper-raised); }
+.sitehead__links a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+.sitehead__toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  margin-left: auto;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-pill);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+.sitehead__toggle .icon { width: 1.125rem; height: 1.125rem; }
+.sitehead__toggle[aria-expanded="false"] .toggle-icon-close,
+.sitehead__toggle[aria-expanded="false"] .toggle-label-close { display: none; }
+.sitehead__toggle[aria-expanded="true"] .toggle-label-open,
+.sitehead__toggle[aria-expanded="true"] .toggle-icon-open { display: none; }
+@media (max-width: 55.999rem) {
+  .sitehead.is-enhanced .sitehead__toggle { display: inline-flex; }
+  .sitehead.is-enhanced .sitehead__panel {
+    display: none;
+    width: 100%;
+    margin-left: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+  }
+  .sitehead.is-enhanced .sitehead__toggle[aria-expanded="true"] + .sitehead__panel {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .sitehead.is-enhanced .sitehead__links { flex-direction: column; align-items: stretch; }
+  .sitehead.is-enhanced .sitehead__links a { width: 100%; }
+  .sitehead.is-enhanced .sitehead__actions {
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+  }
+}
+
+/* ============ Hero & specimen ============ */
+.hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--layout-section-compact); }
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+@media (min-width: 56rem) {
+  .hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+.hero__copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; justify-items: start; }
+.hero__eyebrow { color: var(--accent-strong); }
+.hero__lede {
+  font-size: var(--type-body-size);
+  color: var(--muted);
+  max-width: var(--measure-lede);
+}
+.search-form { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; width: 100%; max-width: 34rem; }
+.search-form .ds-field { min-width: 0; }
+.search-form .ds-btn { flex: 0 0 auto; }
+.search-form .input-wrap { flex: 1 1 auto; }
+.input-wrap { position: relative; min-width: 0; }
+.input-wrap__icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.125rem; height: 1.125rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+.input-wrap .ds-field__control { padding-left: 2.5rem; }
+.input-wrap--clearable .ds-field__control { padding-right: 2.75rem; }
+.clear-btn {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem; height: 2.75rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.clear-btn:hover { color: var(--accent-strong); }
+.try-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.25rem; font-size: var(--type-body-sm-size); color: var(--muted); }
+.try-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.375rem;
+  border: none;
+  background: transparent;
+  color: var(--accent-strong);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.try-btn:hover { color: var(--ink); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero__visual { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: clamp(22rem, 38vw, 28rem); }
+.pip-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1.25px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  pointer-events: none;
+}
+.back-card {
+  position: absolute;
+  width: min(15rem, 62%);
+  padding: 1rem;
+  background: var(--paper-raised);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-punch);
+  box-shadow: 3px 3px 0 var(--ink);
+  pointer-events: none;
+}
+.back-card__spine { display: block; height: 4px; border-radius: var(--radius-sm); background: var(--source-color, var(--data-neutral)); margin-bottom: 0.75rem; }
+.back-card__name { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; line-height: 1.25; }
+.back-card--a { top: 0.5rem; left: 0; transform: rotate(-5deg); }
+.back-card--b { bottom: 0.5rem; right: 0; transform: rotate(4deg); }
+@media (max-width: 39.999rem) { .back-card { display: none; } }
+
+/* ============ Origin cards (shared) ============ */
+.origin-card {
+  position: relative;
+  background: var(--paper-raised);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.origin-card--quiet {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: transform var(--motion-duration-base) var(--motion-ease-out),
+    border-color var(--motion-duration-fast) var(--motion-ease-out),
+    box-shadow var(--motion-duration-base) var(--motion-ease-out);
+}
+.origin-card--quiet:hover {
+  border-color: var(--accent-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+.origin-card--punch {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-punch);
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: rotate(-1.5deg);
+  max-width: 22rem;
+  width: 100%;
+}
+.origin-card__spine {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--source-color, var(--data-neutral));
+  pointer-events: none;
+}
+.origin-card--punch .origin-card__spine { border-radius: var(--radius-punch) var(--radius-punch) 0 0; }
+.origin-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem 1.125rem;
+}
+.origin-card__head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.origin-card--punch .origin-card__head { padding-right: 2rem; }
+.origin-card__no {
+  font-size: var(--type-caption-size);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.origin-card__title { font-size: 1.25rem; line-height: 1.3; }
+.origin-card__btn {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.origin-card__btn::after { content: ""; position: absolute; inset: 0; }
+.origin-card__btn:focus-visible { outline: none; }
+.origin-card:focus-within { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.origin-card:hover .origin-card__btn { color: var(--accent-strong); }
+.origin-card__feat { font-family: var(--font-display); font-weight: 700; font-size: var(--type-body-size); line-height: 1.3; margin-top: 0.25rem; }
+.meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.meta-text { font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); margin-top: 0.25rem; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.25rem; }
+.trait-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--type-caption-size);
+  line-height: 1.4;
+}
+.origin-card__cue {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: auto;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--border);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+.origin-card__cue .icon { transition: transform var(--motion-duration-fast) var(--motion-ease-out); }
+.origin-card:hover .origin-card__cue .icon { transform: translateX(2px); }
+.specimen-seal {
+  position: absolute;
+  top: -1.25rem;
+  right: -0.75rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3rem; height: 3rem;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  color: var(--accent-ink);
+  font-size: var(--type-caption-size);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+/* ============ Ability pips ============ */
+.pips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; width: 100%; }
+.pips--lg { gap: 0.375rem; }
+.pip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.75rem;
+  padding: 0.375rem 0.125rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: var(--type-caption-size);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.pip.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pips--lg .pip {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.125rem;
+  border-radius: var(--radius-card);
+  font-size: var(--type-body-sm-size);
+}
+
+/* ============ Stats, ways in, anatomy ============ */
+.stats-strip { border-top: 1px solid var(--border); padding-block: 1.75rem; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--layout-gutter);
+}
+@media (min-width: 56rem) {
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.stat__value {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.stat__label { font-size: var(--type-body-sm-size); font-weight: 600; margin-top: 0.25rem; }
+.stat__note { font-size: var(--type-caption-size); color: var(--muted); margin-top: 0.125rem; }
+.section-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; max-width: var(--measure-lede); margin-bottom: 2rem; }
+.section-head__lede { color: var(--muted); }
+.ways-header { display: grid; gap: 0.5rem; }
+.ways-intro { display: grid; gap: 0.5rem; }
+.ways-intro h2, .ways-intro p, .ways-row h3, .ways-row p { margin: 0; }
+.ways-label, .ways-row__label { color: var(--muted); font-weight: 600; }
+.ways-rows { margin-top: 1.5rem; border-bottom: 1px solid var(--border); }
+.ways-row { display: grid; gap: 0.5rem; border-top: 1px solid var(--border); padding-block: 1.25rem; }
+.ways-row__body { display: grid; gap: 0.5rem; justify-items: start; }
+.ways-row__body p { color: var(--muted); max-width: var(--measure-prose); }
+.ways-row__link { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; font-size: var(--type-body-sm-size); font-weight: 600; }
+.ways-row__link .icon { width: 14px; height: 14px; transition: transform var(--motion-duration-fast) var(--motion-ease-out); }
+.ways-row__link:hover .icon { transform: translateX(2px); }
+@media (min-width: 56rem) {
+  .ways-header, .ways-row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--layout-gutter); }
+}
+.anatomy-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
+@media (min-width: 56rem) { .anatomy-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.anatomy-visual { padding: 1.5rem 1rem; }
+.annot-card { max-width: 24rem; margin-inline: auto; overflow: visible; }
+.annot-card .origin-card__spine { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+.annot-card:hover { transform: none; box-shadow: none; border-color: var(--border); }
+.annot-row { position: relative; }
+.anatomy-marker {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  color: var(--accent-ink);
+  font-size: var(--type-caption-size);
+  font-weight: 700;
+  line-height: 1;
+}
+.anatomy-marker--1 { top: -0.75rem; left: -1.5rem; }
+.anatomy-marker--2 { right: -1.5rem; top: 50%; transform: translateY(-50%); }
+.anatomy-marker--3 { left: -1.5rem; top: 50%; transform: translateY(-50%); }
+.anatomy-marker--4 { right: -1.5rem; top: 50%; transform: translateY(-50%); }
+.anatomy-marker--5 { left: -1.5rem; top: 50%; transform: translateY(-50%); }
+.legend { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; list-style: none; padding: 0; }
+.legend__item { display: flex; gap: 0.75rem; align-items: flex-start; }
+.legend__num {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 1.5rem; height: 1.5rem;
+  margin-top: 0.125rem;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  color: var(--accent-ink);
+  font-size: var(--type-caption-size);
+  font-weight: 700;
+  line-height: 1;
+}
+.legend__item p { color: var(--muted); }
+.legend__item strong { color: var(--ink); }
+.callout {
+  margin-top: 1.5rem;
+  padding: 1rem 1.125rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.callout__eyebrow { color: var(--accent-strong); display: flex; align-items: center; gap: 0.375rem; }
+.callout__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+.callout p { margin-top: 0.375rem; }
+
+/* ============ Page header, panels & filters ============ */
+.page-head { padding-block: clamp(2rem, 5vw, 3.5rem) var(--layout-section-compact); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.page-head__lede { color: var(--muted); max-width: var(--measure-lede); }
+.panel {
+  background: var(--paper-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-slab);
+  padding: clamp(1rem, 2vw, 1.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.125rem;
+}
+.field-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 1rem; }
+.search-field { flex: 1 1 18rem; min-width: 0; }
+.sort-field { flex: 0 1 12.5rem; min-width: 11rem; }
+select.ds-field__control { -webkit-appearance: menulist; appearance: auto; padding-right: 2rem; }
+.seg-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.1875rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+}
+.seg-toggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+.seg-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg-toggle button:not([aria-pressed="true"]):hover { color: var(--ink); background: var(--paper-raised); }
+.filter-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.filter-label { font-size: var(--type-body-sm-size); font-weight: 600; color: var(--ink); }
+.filter-helper { font-size: var(--type-caption-size); color: var(--muted); }
+.filter-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--motion-duration-fast) var(--motion-ease-out),
+    background-color var(--motion-duration-fast) var(--motion-ease-out),
+    color var(--motion-duration-fast) var(--motion-ease-out),
+    box-shadow var(--motion-duration-base) var(--motion-ease-out);
+}
+.filter-pill:hover { border-color: var(--accent-strong); }
+.filter-pill[aria-pressed="true"] {
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-weight: 700;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink), 2px 2px 0 var(--ink);
+}
+.filter-pill[data-ability-filter][aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.pill-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+.pill-dot[data-dot="phb"] { background: var(--data-1); }
+.pill-dot[data-dot="hof"] { background: var(--data-2); }
+.pill-dot[data-dot="fota"] { background: var(--data-3); }
+.pill-dot[data-dot="general"] { background: var(--data-1); }
+.pill-dot[data-dot="faction"] { background: var(--data-2); }
+.pill-dot[data-dot="dragonmark"] { background: var(--data-3); }
+.filter-check { display: none; width: 14px; height: 14px; }
+.filter-pill[aria-pressed="true"] .filter-check { display: inline-block; }
+.filter-pill__count { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; }
+.results-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.results-status { font-size: var(--type-body-sm-size); font-weight: 600; }
+.results-summary { font-size: var(--type-caption-size); color: var(--muted); margin-top: 0.25rem; }
+.bg-grid {
+  display: grid;
+  gap: var(--layout-gutter);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+
+/* ============ Table ============ */
+.ds-tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+}
+.ds-tablewrap:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.table-scroll-hint { display: none; margin: 0 0 0.5rem; font-size: var(--type-caption-size); line-height: var(--type-caption-leading); color: var(--muted); }
+@media (max-width: 61rem) { .table-scroll-hint { display: block; } }
+.ds-table {
+  width: 100%;
+  min-width: 56rem;
+  border-collapse: collapse;
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+  color: var(--ink);
+  background: var(--paper);
+}
+.ds-table th {
+  background: var(--paper-raised);
+  color: var(--muted);
+  font-size: var(--type-caption-size);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.ds-table td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.ds-table tbody tr:last-child td { border-bottom: none; }
+.ds-table tbody tr:hover { background: var(--paper-raised); }
+.ds-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  margin-block: -0.5rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.ds-table__sort:hover { color: var(--accent-strong); }
+.ds-table__sort .icon { width: 14px; height: 14px; opacity: 0.55; }
+.ds-table th[aria-sort] .ds-table__sort { color: var(--accent-strong); }
+.ds-table th[aria-sort] .ds-table__sort .icon { opacity: 1; }
+.ds-table__openlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.375rem 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ds-table__openlink:hover { color: var(--accent-strong); }
+
+/* ============ Empty / prompt states ============ */
+.ds-state {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-slab);
+  background: var(--paper);
+}
+.ds-state__chip {
+  display: grid;
+  place-items: center;
+  width: 3rem; height: 3rem;
+  border-radius: 50%;
+  background: var(--paper-raised);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.ds-state__body { color: var(--muted); max-width: 55ch; }
+.state-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+
+/* ============ Dialog ============ */
+dialog.ds-modal {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  width: min(38rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: visible;
+  margin: auto;
+}
+dialog.ds-modal::backdrop { background-color: var(--paper-900); background-color: color-mix(in srgb, var(--paper-900) 55%, transparent); }
+.dialog__panel {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-slab);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.dialog__spine { display: block; height: 6px; background: var(--source-color, var(--data-neutral)); }
+.dialog__scroll { max-height: calc(100dvh - 2rem - 6px); overflow-y: auto; overscroll-behavior: contain; }
+.dialog__head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem 0.75rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+.dialog__meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.dialog-title { margin-top: 0.5rem; }
+.dialog-title:focus { outline: none; }
+.dialog-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.75rem; height: 2.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--muted);
+  background: var(--paper-raised);
+  color: var(--muted);
+  cursor: pointer;
+}
+.dialog-close:hover { color: var(--accent-strong); border-color: var(--accent-strong); }
+.dialog-close .icon { width: 18px; height: 18px; }
+.dialog__body { padding: 1rem 1.25rem 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.dialog-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.dialog-section__title, .dialog-subhead { margin: 0; font-family: var(--font-body); }
+.dialog-lead { font-weight: 700; }
+.dialog-rule-note { font-size: var(--type-caption-size); color: var(--muted); }
+.dialog-feat-card { padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: none; }
+.dialog-feat-name {
+  font-family: var(--font-display);
+  font-size: var(--type-h3-size);
+  font-weight: 700;
+  line-height: var(--type-h3-leading);
+  margin-top: 0.25rem;
+}
+.related-row { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.related-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--motion-duration-fast) var(--motion-ease-out), color var(--motion-duration-fast) var(--motion-ease-out);
+}
+.related-chip:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
+.skills-tool { border-top: 1px solid var(--border); padding-top: 0.75rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (min-width: 40rem) { .skills-tool { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
+.dialog-actions { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.5rem; padding: 0.75rem 0 1rem; background: var(--paper); border-top: 1px solid var(--border); }
+.dialog-status { flex-basis: 100%; margin: 0; min-height: 0; font-size: var(--type-caption-size); color: var(--muted); }
+.dialog-status:empty { display: none; }
+.dialog-copy-fallback { flex-basis: 100%; width: 100%; min-height: 6.5rem; padding: 0.5rem 0.625rem; font-family: var(--font-body); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); color: var(--ink); background: var(--paper-raised); border: 1px solid var(--muted); border-radius: var(--radius-card); resize: vertical; }
+.dialog-source-note { display: flex; align-items: center; gap: 0.375rem; font-size: var(--type-caption-size); color: var(--muted); }
+
+/* ============ Feats view ============ */
+.feat-group { margin-top: 2.5rem; }
+.feat-group:first-child { margin-top: 0; }
+.feat-group__head { display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap; }
+.feat-group__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--source-color, var(--data-neutral)); flex: 0 0 auto; }
+.feat-group__desc { color: var(--muted); max-width: var(--measure-prose); margin-top: 0.375rem; }
+.feat-grid {
+  display: grid;
+  align-items: start;
+  gap: var(--layout-gutter);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  margin-top: 1.25rem;
+}
+.feat-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 1.125rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+  align-content: start;
+}
+.feat-card__count { font-size: var(--type-body-sm-size); color: var(--muted); }
+.feat-card__count strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.feat-card__list { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.feat-card__desc { font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); color: var(--muted); }
+.feat-card__rules { margin-top: 0.125rem; border-top: 1px solid var(--border); padding-top: 0; }
+.feat-card__rules summary { display: flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; list-style: none; cursor: pointer; font-family: var(--font-body); font-size: var(--type-body-sm-size); font-weight: 600; line-height: var(--type-body-sm-leading); color: var(--accent-strong); }
+.feat-card__rules summary::-webkit-details-marker { display: none; }
+.feat-card__rules summary .icon { width: 14px; height: 14px; transition: transform var(--motion-duration-fast) var(--motion-ease-out); }
+.feat-card__rules[open] > summary .icon { transform: rotate(90deg); }
+.feat-card__rules summary:hover { color: var(--ink); }
+.feat-card__rules-body { display: grid; gap: 0.5rem; padding-bottom: 0.25rem; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); color: var(--ink); }
+.feat-card__rules-body p { margin: 0; }
+.feat-card__rules-body .feat-prereq { color: var(--muted); }
+.feat-card__rules-body .feat-link { justify-self: start; }
+.feat-link { display: inline-flex; align-items: center; gap: 0.375rem; width: fit-content; min-height: 2.75rem; font-size: var(--type-body-sm-size); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.feat-link .icon { width: 12px; height: 12px; }
+.feat-link:hover { color: var(--ink); }
+.dialog-feat-desc { display: grid; gap: 0.5rem; margin-top: 0.625rem; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); color: var(--ink); }
+.feat-prereq { color: var(--muted); }
+.bg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--motion-duration-fast) var(--motion-ease-out), color var(--motion-duration-fast) var(--motion-ease-out);
+}
+.bg-chip:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
+.chip-source { font-size: var(--type-caption-size); font-weight: 600; color: var(--muted); }
+.bg-chip:hover .chip-source, .related-chip:hover .chip-source { color: inherit; }
+.source-legend { display: flex; flex-wrap: wrap; gap: 0.375rem 1rem; list-style: none; padding: 0; margin: 0; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+.source-legend__item { display: inline-flex; align-items: center; gap: 0.375rem; font-size: var(--type-caption-size); line-height: var(--type-caption-leading); color: var(--ink); }
+
+/* ============ Abilities view ============ */
+.picker-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.picker-status { font-size: var(--type-body-sm-size); font-weight: 600; }
+.picker-head .spacer { flex: 1 1 auto; }
+.ability-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+.ability-toggle {
+  display: grid;
+  gap: 0.125rem;
+  justify-items: start;
+  text-align: left;
+  min-height: 4rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: border-color var(--motion-duration-fast) var(--motion-ease-out),
+    background-color var(--motion-duration-fast) var(--motion-ease-out),
+    color var(--motion-duration-fast) var(--motion-ease-out),
+    box-shadow var(--motion-duration-base) var(--motion-ease-out);
+}
+.ability-toggle:hover { border-color: var(--accent-strong); }
+.ability-toggle__row { display: flex; align-items: center; gap: 0.5rem; width: 100%; }
+.ability-toggle__abbr { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; }
+.ability-toggle__name { font-size: var(--type-caption-size); color: var(--muted); }
+.ability-toggle__check { margin-left: auto; width: 16px; height: 16px; opacity: 0; }
+.ability-toggle[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--accent);
+}
+.ability-toggle[aria-pressed="true"] .ability-toggle__name { color: var(--paper); }
+.ability-toggle[aria-pressed="true"] .ability-toggle__check { opacity: 1; }
+.ability-toggle:disabled { opacity: 1; color: var(--muted); border-color: var(--border); background: var(--paper); cursor: not-allowed; }
+.ability-toggle:disabled .ability-toggle__name { color: var(--muted); }
+.ability-toggle:disabled:hover { border-color: var(--border); }
+.ability-results { margin-top: 2rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.ability-results__status { color: var(--muted); }
+
+.prose h2 { margin-top: 2.75rem; }
+.prose h2:first-child { margin-top: 0; }
+.prose p, .prose ul, .prose ol { margin-top: 0.75rem; color: var(--muted); }
+.prose strong { color: var(--ink); }
+.prose ul, .prose ol { padding-left: 1.375rem; display: grid; gap: 0.375rem; }
+.prose li::marker { color: var(--accent-strong); font-weight: 700; }
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (min-width: 40rem) {
+  .swatch-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.swatch {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--paper-raised);
+}
+.swatch__color { height: 3rem; border-bottom: 1px solid var(--border); }
+.swatch__meta { padding: 0.5rem 0.625rem; display: grid; gap: 0.125rem; }
+.swatch__token { font-family: ui-monospace, monospace; font-size: var(--type-caption-size); color: var(--ink); }
+.swatch__use { font-size: var(--type-caption-size); color: var(--muted); }
+.source-key { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin-top: 1rem; }
+.source-key__row { display: flex; align-items: center; gap: 0.625rem; font-weight: 600; }
+.type-specimen { border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--paper-raised); padding: 1rem 1.125rem; margin-top: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.type-specimen__caption { font-size: var(--type-caption-size); color: var(--muted); }
+
+/* ============ Footer ============ */
+.sitefoot { border-top: 1px solid var(--border); margin-top: var(--layout-section); }
+.sitefoot__inner { padding-block: 2rem 2.5rem; display: grid; gap: 1rem; }
+.sitefoot__brand { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-weight: 700; }
+.sitefoot__note { color: var(--muted); max-width: var(--measure-lede); font-size: var(--type-body-sm-size); }
+.sitefoot__disclaimer { color: var(--muted); font-size: var(--type-caption-size); max-width: var(--measure-prose); }
+.sitefoot__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; padding: 0; }
+.sitefoot__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  color: var(--muted);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sitefoot__links a:hover { color: var(--accent-strong); }
+.sitefoot__links .icon { width: 12px; height: 12px; }
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  :root, .dark {
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-slow: 0ms;
+  }
+  .ds-btn, .ds-card, .ds-lift, .origin-card--quiet, .origin-card__cue .icon,
+  .filter-pill, .ability-toggle, .related-chip, .bg-chip, .ds-skip-link,
+  .sitehead__links a, .feat-card__rules summary .icon, .ways-row__link .icon {
+    transition: none;
+  }
+  .ds-btn:hover, .ds-btn:active, .ds-lift:hover, .origin-card--quiet:hover,
+  .origin-card:hover .origin-card__cue .icon, .ways-row__link:hover .icon {
+    transform: none;
+  }
+  .origin-card--punch { transform: rotate(-1.5deg); }
+}
+</style>
+</head>
+<body>
+<a class="ds-skip-link" href="#main-content" id="skip-link">Skip to main content</a>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.7 16.7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v14M7 4 4 7M7 4l3 3M17 20V6M17 20l3-3M17 20l-3-3"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M12 5l-6 6M12 5l6 6"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M12 19l-6-6M12 19l6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-tray" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H4z"/><path d="M4 13h4.5L10 15.5h4L15.5 13H20"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 10.5 13.5M19 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5.5"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v13"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/></symbol>
+</svg>
+
+<header class="sitehead" id="sitehead">
+  <div class="sitehead__inner">
+    <a class="brand" href="#/" aria-label="Origin Index — home">
+      <span class="brand__dot" aria-hidden="true"></span>
+      <span class="brand__name">Origin Index</span>
+    </a>
+    <button type="button" class="sitehead__toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav-panel" hidden>
+      <svg class="icon toggle-icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="icon toggle-icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      <span class="toggle-label-open">Menu</span>
+      <span class="toggle-label-close">Close</span>
+    </button>
+    <div class="sitehead__panel" id="site-nav-panel">
+      <nav aria-label="Primary">
+        <ul class="sitehead__links">
+          <li><a href="#/" data-nav-link aria-current="page">Overview</a></li>
+          <li><a href="#/backgrounds" data-nav-link>Backgrounds</a></li>
+          <li><a href="#/feats" data-nav-link>Origin feats</a></li>
+          <li><a href="#/abilities" data-nav-link>Abilities</a></li>
+        </ul>
+      </nav>
+      <div class="sitehead__actions">
+        <div class="ds-theme-toggle" role="group" aria-label="Theme" data-theme-toggle>
+          <button type="button" data-theme-option="system" aria-pressed="true">System</button>
+          <button type="button" data-theme-option="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-option="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+
+<!-- ============ Overview ============ -->
+<section class="view" id="view-overview" data-view="overview" aria-labelledby="overview-title">
+  <div class="ds-container">
+    <div class="hero">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow">2024 backgrounds &amp; origin feats</p>
+          <h1 class="ds-type-display" id="overview-title" tabindex="-1">Find your origin.</h1>
+          <p class="hero__lede">Every 2024 background in one place: its three abilities, origin feat, two skills, and tool. Filter it, compare it, then get back to session zero.</p>
+          <form class="search-form" id="home-search-form" role="search">
+            <div class="ds-field" style="flex:1 1 auto">
+              <label class="sr-only" for="home-search">Search backgrounds, feats, skills, and tools</label>
+              <div class="input-wrap">
+                <svg class="icon input-wrap__icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <input class="ds-field__control" id="home-search" name="q" type="search" autocomplete="off" placeholder="Search backgrounds, feats, skills, or tools…">
+              </div>
+            </div>
+            <button class="ds-btn ds-btn--secondary ds-btn--md" type="submit">Search <svg class="ds-btn__icon icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+          </form>
+          <p class="try-row"><span>Try</span>
+            <button type="button" class="try-btn" data-home-search="Alert">Alert</button><span aria-hidden="true">,</span>
+            <button type="button" class="try-btn" data-home-search="Stealth">Stealth</button><span aria-hidden="true">, or</span>
+            <button type="button" class="try-btn" data-home-search="gaming set">gaming set</button>
+          </p>
+          <div class="cta-row">
+            <a class="ds-btn ds-btn--primary ds-btn--lg" href="#/backgrounds">Browse backgrounds <svg class="ds-btn__icon icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="ds-btn ds-btn--secondary ds-btn--lg" href="#/abilities">Pick three abilities</a>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <div class="pip-grid" aria-hidden="true"></div>
+          <div class="back-card back-card--a" data-source="hof" aria-hidden="true">
+            <span class="back-card__spine"></span>
+            <span class="back-card__name">Harper</span>
+          </div>
+          <div class="back-card back-card--b" data-source="fota" aria-hidden="true">
+            <span class="back-card__spine"></span>
+            <span class="back-card__name">House Cannith Heir</span>
+          </div>
+          <div class="origin-card origin-card--punch" data-source="phb">
+            <span class="origin-card__spine" aria-hidden="true"></span>
+            <span class="specimen-seal" aria-hidden="true">2024</span>
+            <div class="origin-card__body">
+              <div class="origin-card__head">
+                <span class="source-badge"><span class="source-dot" aria-hidden="true"></span>Player's Handbook</span>
+                <span class="origin-card__no">No. 01 / 51</span>
+              </div>
+              <p class="origin-card__title" id="specimen-title"><button type="button" class="origin-card__btn" data-open-bg="acolyte">Acolyte<span class="sr-only"> — open background card</span></button></p>
+              <span class="pips" role="img" aria-label="Abilities: Intelligence, Wisdom, Charisma">
+                <span class="pip" aria-hidden="true">STR</span><span class="pip" aria-hidden="true">DEX</span><span class="pip" aria-hidden="true">CON</span><span class="pip is-on" aria-hidden="true">INT</span><span class="pip is-on" aria-hidden="true">WIS</span><span class="pip is-on" aria-hidden="true">CHA</span>
+              </span>
+              <div>
+                <p class="eyebrow" aria-hidden="true">Origin feat</p>
+                <p class="origin-card__feat">Magic Initiate (Cleric)</p>
+              </div>
+              <div class="meta-grid">
+                <div>
+                  <p class="eyebrow">Skills</p>
+                  <div class="chip-row"><span class="trait-chip">Insight</span><span class="trait-chip">Religion</span></div>
+                </div>
+                <div>
+                  <p class="eyebrow">Tool</p>
+                  <p class="meta-text">Calligrapher's Supplies</p>
+                </div>
+              </div>
+              <span class="origin-card__cue" aria-hidden="true">Open card <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stats-grid">
+        <div class="stat">
+          <p class="stat__value" id="stat-backgrounds">51</p>
+          <p class="stat__label">Backgrounds</p>
+          <p class="stat__note">Every row in the sheet</p>
+        </div>
+        <div class="stat">
+          <p class="stat__value" id="stat-feats">33</p>
+          <p class="stat__label">Origin feats</p>
+          <p class="stat__note">10 feats appear on more than one background</p>
+        </div>
+        <div class="stat">
+          <p class="stat__value" id="stat-sources">3</p>
+          <p class="stat__label">Sourcebooks</p>
+          <p class="stat__note">PHB, Heroes of Faerûn, Eberron: Forge of the Artificer</p>
+        </div>
+        <div class="stat">
+          <p class="stat__value" id="stat-triples">20</p>
+          <p class="stat__label">Ability triples</p>
+          <p class="stat__note">Every combination appears</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-section">
+      <div class="ways-header">
+        <p class="eyebrow ways-label">Three ways in</p>
+        <div class="ways-intro">
+          <h2>Start where your table starts.</h2>
+          <p class="section-head__lede">Some players pick a backstory first, some pick a feat, and some just know they want to boost Dexterity and Charisma. All three routes lead to the same 51 rows.</p>
+        </div>
+      </div>
+      <div class="ways-rows">
+        <article class="ways-row">
+          <p class="eyebrow ways-row__label">By background</p>
+          <div class="ways-row__body">
+            <h3>Start with a backstory</h3>
+            <p>Browse all 51 backgrounds in alphabetical order, from Aberrant Heir to Zhentarim Mercenary. Filter by book, ability, skill, or tool.</p>
+            <a class="ds-link ways-row__link" href="#/backgrounds">Browse backgrounds <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </article>
+        <article class="ways-row">
+          <p class="eyebrow ways-row__label">By feat</p>
+          <div class="ways-row__body">
+            <h3>Work backward from a feat</h3>
+            <p>See every background that grants each origin feat, from Alert to Mark of Warding — and which ones appear on more than one background.</p>
+            <a class="ds-link ways-row__link" href="#/feats">Browse origin feats <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </article>
+        <article class="ways-row">
+          <p class="eyebrow ways-row__label">By ability</p>
+          <div class="ways-row__body">
+            <h3>Pick your three abilities</h3>
+            <p>Choose the three abilities you want to boost and see every background that lists them together. All 20 triples appear.</p>
+            <a class="ds-link ways-row__link" href="#/abilities">Pick three abilities <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="ds-section" style="padding-top:0">
+      <div class="anatomy-grid">
+        <div class="anatomy-visual">
+          <div class="origin-card origin-card--quiet annot-card" data-source="hof" role="group" aria-label="Annotated example card for Harper">
+            <span class="origin-card__spine" aria-hidden="true"></span>
+            <div class="origin-card__body">
+              <div class="origin-card__head annot-row">
+                <span class="anatomy-marker anatomy-marker--1" data-n="1" aria-hidden="true">1</span>
+                <span class="source-badge"><span class="source-dot" aria-hidden="true"></span>Heroes of Faerûn</span>
+                <span class="origin-card__no">No. 23</span>
+              </div>
+              <p class="origin-card__title">Harper</p>
+              <div class="annot-row">
+                <span class="anatomy-marker anatomy-marker--2" data-n="2" aria-hidden="true">2</span>
+                <span class="pips" role="img" aria-label="Abilities: Dexterity, Intelligence, Charisma">
+                  <span class="pip" aria-hidden="true">STR</span><span class="pip is-on" aria-hidden="true">DEX</span><span class="pip" aria-hidden="true">CON</span><span class="pip is-on" aria-hidden="true">INT</span><span class="pip" aria-hidden="true">WIS</span><span class="pip is-on" aria-hidden="true">CHA</span>
+                </span>
+              </div>
+              <div class="annot-row">
+                <span class="anatomy-marker anatomy-marker--3" data-n="3" aria-hidden="true">3</span>
+                <p class="eyebrow">Origin feat</p>
+                <p class="origin-card__feat">Harper Agent</p>
+              </div>
+              <div class="annot-row">
+                <span class="anatomy-marker anatomy-marker--4" data-n="4" aria-hidden="true">4</span>
+                <p class="eyebrow">Skills</p>
+                <div class="chip-row"><span class="trait-chip">Performance</span><span class="trait-chip">Sleight of Hand</span></div>
+              </div>
+              <div class="annot-row">
+                <span class="anatomy-marker anatomy-marker--5" data-n="5" aria-hidden="true">5</span>
+                <p class="eyebrow">Tool</p>
+                <p class="meta-text">Disguise Kit</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">How to read a card</p>
+          <h2 style="margin-top:0.5rem">Anatomy of an origin.</h2>
+          <p class="section-head__lede" style="margin-top:0.75rem">Every background in the sheet answers five questions. Here is how the cards lay them out.</p>
+          <ol class="legend" style="margin-top:1.5rem">
+            <li class="legend__item"><span class="legend__num" aria-hidden="true">1</span><p><strong>Source book</strong> — Color-coded by book (always named too): Player's Handbook, Heroes of Faerûn, or Eberron: Forge of the Artificer.</p></li>
+            <li class="legend__item"><span class="legend__num" aria-hidden="true">2</span><p><strong>Ability triple</strong> — The three abilities you can boost. Ink-filled pips are in play; the rest stay quiet.</p></li>
+            <li class="legend__item"><span class="legend__num" aria-hidden="true">3</span><p><strong>Origin feat</strong> — The feat the background grants. Feats shared by several backgrounds link back and forth.</p></li>
+            <li class="legend__item"><span class="legend__num" aria-hidden="true">4</span><p><strong>Two skills</strong> — Proficiencies you can pencil straight onto the sheet.</p></li>
+            <li class="legend__item"><span class="legend__num" aria-hidden="true">5</span><p><strong>Tool proficiency</strong> — One tool. Generic entries say “one kind of…” on purpose.</p></li>
+          </ol>
+          <div class="callout">
+            <p class="eyebrow callout__eyebrow"><span class="callout__dot" aria-hidden="true"></span>The 2024 rule</p>
+            <p>A background lists three abilities. Increase one of them by 2 and another by 1 — or increase all three by 1. Then take its origin feat, two skills, and one tool.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Backgrounds ============ -->
+<section class="view" id="view-backgrounds" data-view="backgrounds" aria-labelledby="backgrounds-title" hidden>
+  <div class="ds-container" style="padding-bottom:3rem">
+    <div class="page-head">
+      <p class="eyebrow">Directory</p>
+      <h1 id="backgrounds-title" tabindex="-1">Backgrounds</h1>
+      <p class="page-head__lede">All 51 backgrounds from the 2024 Player's Handbook, Heroes of Faerûn, and Eberron: Forge of the Artificer. Search, filter, or switch to the table for a side-by-side comparison.</p>
+    </div>
+
+    <div class="panel" data-voice="quiet">
+      <div class="field-row">
+        <div class="ds-field search-field">
+          <label class="ds-field__label" for="bg-search">Search backgrounds</label>
+          <div class="input-wrap input-wrap--clearable">
+            <svg class="icon input-wrap__icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input class="ds-field__control" id="bg-search" type="search" autocomplete="off" placeholder="Search backgrounds, feats, skills, or tools…">
+            <button type="button" class="clear-btn" id="bg-clear-search" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+        </div>
+        <div class="ds-field sort-field">
+          <label class="ds-field__label" for="bg-sort">Sort</label>
+          <select class="ds-field__control" id="bg-sort">
+            <option value="name-asc">Name (A–Z)</option>
+            <option value="name-desc">Name (Z–A)</option>
+            <option value="source-asc">Sourcebook (A–Z)</option>
+            <option value="source-desc">Sourcebook (Z–A)</option>
+            <option value="feat-asc">Origin feat (A–Z)</option>
+            <option value="feat-desc">Origin feat (Z–A)</option>
+            <option value="skills-asc">Skills (A–Z)</option>
+            <option value="skills-desc">Skills (Z–A)</option>
+            <option value="tool-asc">Tool (A–Z)</option>
+            <option value="tool-desc">Tool (Z–A)</option>
+          </select>
+        </div>
+        <div class="ds-field">
+          <span class="ds-field__label" id="layout-label">Layout</span>
+          <div class="seg-toggle" role="group" aria-labelledby="layout-label">
+            <button type="button" id="view-cards-btn" data-view-toggle="cards" aria-pressed="true">Cards</button>
+            <button type="button" id="view-table-btn" data-view-toggle="table" aria-pressed="false">Table</button>
+          </div>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label" id="source-filter-label">Source</span>
+        <div class="filter-pills" role="group" aria-labelledby="source-filter-label">
+          <button type="button" class="filter-pill" data-source-filter="all" aria-pressed="true">All sources</button>
+          <button type="button" class="filter-pill" data-source-filter="phb" aria-pressed="false"><span class="pill-dot" data-dot="phb" aria-hidden="true"></span>Player's Handbook</button>
+          <button type="button" class="filter-pill" data-source-filter="hof" aria-pressed="false"><span class="pill-dot" data-dot="hof" aria-hidden="true"></span>Heroes of Faerûn</button>
+          <button type="button" class="filter-pill" data-source-filter="fota" aria-pressed="false"><span class="pill-dot" data-dot="fota" aria-hidden="true"></span>Eberron: Forge of the Artificer</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label" id="ability-filter-label">Abilities</span>
+        <p class="filter-helper">Shows backgrounds that include every ability you select.</p>
+        <div class="filter-pills" role="group" aria-labelledby="ability-filter-label">
+          <button type="button" class="filter-pill" data-ability-filter="STR" aria-label="Strength" aria-pressed="false"><svg class="icon filter-check" aria-hidden="true"><use href="#i-check"/></svg>STR</button>
+          <button type="button" class="filter-pill" data-ability-filter="DEX" aria-label="Dexterity" aria-pressed="false"><svg class="icon filter-check" aria-hidden="true"><use href="#i-check"/></svg>DEX</button>
+          <button type="button" class="filter-pill" data-ability-filter="CON" aria-label="Constitution" aria-pressed="false"><svg class="icon filter-check" aria-hidden="true"><use href="#i-check"/></svg>CON</button>
+          <button type="button" class="filter-pill" data-ability-filter="INT" aria-label="Intelligence" aria-pressed="false"><svg class="icon filter-check" aria-hidden="true"><use href="#i-check"/></svg>INT</button>
+          <button type="button" class="filter-pill" data-ability-filter="WIS" aria-label="Wisdom" aria-pressed="false"><svg class="icon filter-check" aria-hidden="true"><use href="#i-check"/></svg>WIS</button>
+          <button type="button" class="filter-pill" data-ability-filter="CHA" aria-label="Charisma" aria-pressed="false"><svg class="icon filter-check" aria-hidden="true"><use href="#i-check"/></svg>CHA</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sr-only" id="bg-results-title">Background results</h2>
+    <div class="results-row">
+      <div>
+        <p class="results-status" id="bg-count" role="status" aria-live="polite">Showing 51 of 51 backgrounds.</p>
+        <p class="results-summary" id="bg-active-summary" hidden></p>
+      </div>
+      <button type="button" class="ds-btn ds-btn--secondary ds-btn--sm" id="bg-clear-filters" hidden><svg class="ds-btn__icon icon" aria-hidden="true"><use href="#i-close"/></svg>Clear filters</button>
+    </div>
+
+    <div class="bg-grid" id="bg-cards"></div>
+
+    <div id="bg-table-area" hidden>
+      <p class="table-scroll-hint" id="table-scroll-hint">Scroll sideways to see every column <span aria-hidden="true">→</span></p>
+      <div class="ds-tablewrap" id="bg-table-wrap" role="region" tabindex="0" aria-labelledby="bg-table-caption">
+        <table class="ds-table">
+          <caption class="sr-only" id="bg-table-caption">All 2024 backgrounds with source, abilities, origin feat, skills, and tool</caption>
+          <thead>
+            <tr>
+              <th id="th-name" scope="col"><button type="button" class="ds-table__sort" data-sort-key="name">Background <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-down"/></svg></button></th>
+              <th id="th-source" scope="col"><button type="button" class="ds-table__sort" data-sort-key="source">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-down"/></svg></button></th>
+              <th scope="col">Abilities</th>
+              <th id="th-feat" scope="col"><button type="button" class="ds-table__sort" data-sort-key="feat">Origin feat <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-down"/></svg></button></th>
+              <th id="th-skills" scope="col"><button type="button" class="ds-table__sort" data-sort-key="skills">Skills <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-down"/></svg></button></th>
+              <th id="th-tool" scope="col"><button type="button" class="ds-table__sort" data-sort-key="tool">Tool <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-down"/></svg></button></th>
+            </tr>
+          </thead>
+          <tbody id="bg-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="bg-sort-status"></div>
+
+    <section class="ds-state" id="bg-empty" aria-label="No backgrounds match those filters" hidden>
+      <span class="ds-state__chip" aria-hidden="true"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-tray"/></svg></span>
+      <h2>No backgrounds match those filters.</h2>
+      <p class="ds-state__body">Try removing one filter, or clear them all to see the full list of 51.</p>
+      <button type="button" class="ds-btn ds-btn--primary ds-btn--md" id="bg-empty-clear">Clear filters</button>
+    </section>
+  </div>
+</section>
+
+<!-- ============ Feats ============ -->
+<section class="view" id="view-feats" data-view="feats" aria-labelledby="feats-title" hidden>
+  <div class="ds-container" style="padding-bottom:3rem">
+    <div class="page-head">
+      <p class="eyebrow">Index</p>
+      <h1 id="feats-title" tabindex="-1">Origin feats</h1>
+      <p class="page-head__lede">The sheet lists 33 distinct feats across 51 backgrounds. Filter by feat category, then jump to any background that grants it.</p>
+      <p class="filter-helper">Magic Initiate (Cleric), (Druid), and (Wizard) are counted as separate feats, exactly as they appear in the sheet.</p>
+    </div>
+    <div class="panel feat-controls" data-voice="quiet">
+      <div class="field-row">
+        <div class="ds-field search-field">
+          <label class="ds-field__label" for="feat-search">Search feats</label>
+          <div class="input-wrap input-wrap--clearable">
+            <svg class="icon input-wrap__icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input class="ds-field__control" id="feat-search" type="search" autocomplete="off" placeholder="Search feats, rules text, or backgrounds…">
+            <button type="button" class="clear-btn" id="feat-clear-search" aria-label="Clear feat search" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+        </div>
+      </div>
+    <div class="filter-row">
+      <span class="filter-label" id="feat-cat-label">Category</span>
+      <div class="filter-pills" role="group" aria-labelledby="feat-cat-label">
+        <button type="button" class="filter-pill" data-feat-cat="all" aria-pressed="true">All feats <span class="filter-pill__count" data-feat-count="all">33</span></button>
+        <button type="button" class="filter-pill" data-feat-cat="general" aria-pressed="false">General <span class="filter-pill__count" data-feat-count="general">12</span></button>
+        <button type="button" class="filter-pill" data-feat-cat="faction" aria-pressed="false">Faction &amp; setting <span class="filter-pill__count" data-feat-count="faction">8</span></button>
+        <button type="button" class="filter-pill" data-feat-cat="dragonmark" aria-pressed="false">Dragonmarks <span class="filter-pill__count" data-feat-count="dragonmark">13</span></button>
+      </div>
+    </div>
+      <ul class="source-legend" aria-label="Sourcebook color key">
+        <li class="source-legend__item" data-source="phb"><span class="source-dot" aria-hidden="true"></span><span>Player's Handbook</span><span class="chip-source">PHB</span></li>
+        <li class="source-legend__item" data-source="hof"><span class="source-dot" aria-hidden="true"></span><span>Heroes of Faerûn</span><span class="chip-source">HoF</span></li>
+        <li class="source-legend__item" data-source="fota"><span class="source-dot" aria-hidden="true"></span><span>Eberron: Forge of the Artificer</span><span class="chip-source">FotA</span></li>
+      </ul>
+    </div>
+    <p class="results-status" id="feat-status" role="status" aria-live="polite" style="margin-top:1rem">Showing 33 of 33 feats.</p>
+    <div id="feat-groups"></div>
+    <section class="ds-state" id="feat-empty" aria-label="No feats match your search" hidden>
+      <span class="ds-state__chip" aria-hidden="true"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-tray"/></svg></span>
+      <h2>No feats match that search.</h2>
+      <p class="ds-state__body">Try a feat name, a word from the rules, or a background that grants it.</p>
+      <button type="button" class="ds-btn ds-btn--secondary ds-btn--md" id="feat-empty-clear">Clear search</button>
+    </section>
+  </div>
+</section>
+
+<!-- ============ Abilities ============ -->
+<section class="view" id="view-abilities" data-view="abilities" aria-labelledby="abilities-title" hidden>
+  <div class="ds-container" style="padding-bottom:3rem">
+    <div class="page-head">
+      <p class="eyebrow">Pick three</p>
+      <h1 id="abilities-title" tabindex="-1">Abilities</h1>
+      <p class="page-head__lede">Pick the three abilities your background can boost. We'll show every background that includes all three — every one of the 20 possible triples appears in the sheet at least once.</p>
+    </div>
+    <div class="panel" data-voice="quiet">
+      <div class="picker-head">
+        <p class="eyebrow">Abilities</p>
+        <p class="picker-status" id="ability-count" role="status" aria-live="polite" aria-atomic="true">0 of 3 picked. Pick three abilities.</p>
+        <span class="spacer"></span>
+        <button type="button" class="ds-btn ds-btn--secondary ds-btn--sm" id="ability-clear" disabled>Clear picks</button>
+      </div>
+      <p class="filter-helper">Pick any three. Once three are selected, deselect one to swap it out.</p>
+      <div class="ability-buttons" id="ability-buttons"></div>
+    </div>
+    <div class="ds-state" id="ability-prompt" style="margin-top:2rem">
+      <span class="ds-state__chip" aria-hidden="true"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-chart"/></svg></span>
+      <h2 id="ability-prompt-title">Pick three abilities to see matching backgrounds.</h2>
+      <p class="ds-state__body">Matches appear here as soon as you have three selected.</p>
+    </div>
+    <div class="ability-results" id="ability-results" hidden>
+      <h2>Matching backgrounds</h2>
+      <p class="ability-results__status" id="ability-status"></p>
+      <div class="bg-grid" id="ability-cards"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Not found ============ -->
+<section class="view" id="view-notfound" data-view="notfound" aria-labelledby="notfound-title" hidden>
+  <div class="ds-container" style="padding-bottom:3rem">
+    <div class="page-head">
+      <p class="eyebrow" id="notfound-eyebrow">Off the map</p>
+      <h1 id="notfound-title" tabindex="-1">Page not found</h1>
+      <p class="page-head__lede" id="notfound-lede">We couldn't find that page in the index.</p>
+    </div>
+    <div class="ds-state">
+      <span class="ds-state__chip" aria-hidden="true"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-tray"/></svg></span>
+      <h2>Let's get you back to the sheet.</h2>
+      <p class="ds-state__body">Try the full background directory, browse origin feats, or head back to the overview.</p>
+      <div class="ds-state__actions state-actions">
+        <a class="ds-btn ds-btn--primary ds-btn--md" href="#/backgrounds">Browse backgrounds</a>
+        <a class="ds-btn ds-btn--secondary ds-btn--md" href="#/feats">Browse origin feats</a>
+        <a class="ds-btn ds-btn--secondary ds-btn--md" href="#/">Back to overview</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="sitefoot">
+  <div class="ds-container sitefoot__inner">
+    <p class="sitefoot__brand"><span class="brand__dot" aria-hidden="true"></span>Origin Index</p>
+    <p class="sitefoot__note">A design proposal for the 2024 backgrounds &amp; origin feats sheet. Wears Trio + Punch — warm paper, plum ink, and a little punch.</p>
+    <p class="sitefoot__disclaimer">Unofficial fan-made reference. Not affiliated with or endorsed by Wizards of the Coast.</p>
+    <ul class="sitefoot__links">
+      <li><a href="#/backgrounds">Backgrounds</a></li>
+      <li><a href="#/feats">Origin feats</a></li>
+      <li><a href="#/abilities">Abilities</a></li>
+      <li><a href="https://docs.google.com/spreadsheets/d/1nHopW-HriO5iFuuvwsbyhksIw3lO-7hFuL5s7p2Gcuk/edit?gid=0" target="_blank" rel="noopener">Source spreadsheet <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+    </ul>
+  </div>
+</footer>
+
+<dialog class="ds-modal" id="bg-dialog" aria-labelledby="bg-dialog-title">
+  <div class="dialog__panel" id="dialog-panel" data-source="phb">
+    <span class="dialog__spine" aria-hidden="true"></span>
+    <div class="dialog__scroll" id="dialog-scroll">
+      <div class="dialog__head">
+        <div>
+          <div class="dialog__meta" id="dialog-meta"></div>
+          <h2 class="dialog-title" id="bg-dialog-title" tabindex="-1">Background</h2>
+        </div>
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="dialog__body" id="bg-dialog-body"></div>
+    </div>
+  </div>
+</dialog>
+
+<script type="text/csv" id="sheet-data">
+Source,Background,STR,DEX,CON,INT,WIS,CHA,Feat,Skills,Tools
+Player's Handbook,Acolyte,,,,X,X,X,Magic Initiate (Cleric),"Insight, Religion",Calligrapher's Supplies
+Player's Handbook,Artisan,X,X,,X,,,Crafter,"Investigation, Persuasion",One kind of Artisan's Tools
+Player's Handbook,Charlatan,,X,X,,,X,Skilled,"Deception, Sleight of Hand",Forgery Kit
+Player's Handbook,Criminal,,X,X,X,,,Alert,"Sleight of Hand, Stealth",Thieves' Tools
+Player's Handbook,Entertainer,X,X,,,,X,Musician,"Acrobatics, Performance",One kind of musical instrument
+Player's Handbook,Farmer,X,,X,,X,,Tough,"Animal Handling, Nature",Carpenter's Tools
+Player's Handbook,Guard,X,,,X,X,,Alert,"Athletics, Perception",One kind of gaming set
+Player's Handbook,Guide,,X,X,,X,,Magic Initiate (Druid),"Stealth, Survival",Cartographer's Tools
+Player's Handbook,Hermit,,,X,,X,X,Healer,"Medicine, Religion",Herbalism Kit
+Player's Handbook,Merchant,,,X,X,,X,Lucky,"Animal Handling, Persuasion",Navigator's Tools
+Player's Handbook,Noble,X,,,X,,X,Skilled,"History, Persuasion",One kind of gaming set
+Player's Handbook,Sage,,,X,X,X,,Magic Initiate (Wizard),"Arcana, History",Calligrapher's Supplies
+Player's Handbook,Sailor,X,X,,,X,,Tavern Brawler,"Acrobatics, Perception",Navigator's Tools
+Player's Handbook,Scribe,,X,,X,X,,Skilled,"Investigation, Perception",Calligrapher's Supplies
+Player's Handbook,Soldier,X,X,X,,,,Savage Attacker,"Athletics, Intimidation",One kind of gaming set
+Player's Handbook,Wayfarer,,X,,,X,X,Lucky,"Insight, Stealth",Thieves' Tools
+Heroes of Faerun,Chondathan Freebooter,X,X,,,X,,Skilled,"Athletics, Sleight of Hand",Weaver's Tools
+Heroes of Faerun,Dead Magic Dweller,X,,X,,X,,Healer,"Medicine, Survival",Leatherworker's Tools
+Heroes of Faerun,Dragon Cultist,,X,X,X,,,Cult of the Dragon Initiate,"Deception, Stealth",Calligrapher's Supplies
+Heroes of Faerun,Emerald Enclave Caretaker,,,X,X,X,,Emerald Enclave Fledgling,"Nature, Survival",Herbalism Kit
+Heroes of Faerun,Flaming Fist Mercenary,X,,X,,,X,Tough,"Intimidation, Perception",Smith's Tools
+Heroes of Faerun,Genie Touched,,X,,,X,X,Magic Initiate (Wizard),"Perception, Persuasion",Glassblower's Tools
+Heroes of Faerun,Harper,,X,,X,,X,Harper Agent,"Performance, Sleight of Hand",Disguise Kit
+Heroes of Faerun,Ice Fisher,X,X,X,,,,Alert,"Animal Handling, Athletics",Woodcarver's Tools
+Heroes of Faerun,Knight of the Gauntlet,X,,,X,X,,Tyro of the Gauntlet,"Athletics, Medicine",Smith's Tools
+Heroes of Faerun,Lords' Alliance Vassal,X,,,X,,X,Lords' Alliance Agent,"Insight, Persuasion",Calligrapher's Supplies
+Heroes of Faerun,Moonwell Pilgrim,,,X,,X,X,Magic Initiate (Druid),"Nature, Performance",Painter's Supplies
+Heroes of Faerun,Mulhorandi Tomb Raider,,X,X,X,,,Lucky,"Investigation, Religion",Mason's Tools
+Heroes of Faerun,Myrthalkeeper,,,,X,X,X,Crafter,"Arcana, History",Jeweler's Tools
+Heroes of Faerun,Purple Dragon Squire,X,,,,X,X,Purple Dragon Rook,"Animal Handling, Insight",Navigator's Tools
+Heroes of Faerun,Rashemi Wanderer,X,,X,,,X,Tough,"Intimidation, Perception",Cartographer's Tools
+Heroes of Faerun,Shadowmasters Exile,,X,,X,,X,Savage Attacker,"Acrobatics, Stealth",Thieves' Tools
+Heroes of Faerun,Spellfire Initiate,,,X,X,,X,Spellfire Spark,"Arcana, Perception",One kind of gaming set
+Heroes of Faerun,Zhentarim Mercenary,X,X,,,,X,Zhentarim Ruffian,"Intimidation, Perception",Forgery Kit
+Forge of the Artificer,Aberrant Heir,X,,X,,,X,Aberrant Dragonmark,"History, Intimidation",Disguise Kit
+Forge of the Artificer,Archaeologist,,X,,X,X,,Skilled,"History, Survival",Cartographer's Tools
+Forge of the Artificer,House Agent,X,,,X,,X,Lucky,"Investigaiton, Persuasion",One kind of artisan's Tools
+Forge of the Artificer,House Cannith Heir,X,X,,X,,,Mark of Making,"Investigation, Sleight of Hand",One kind of artisan's Tools
+Forge of the Artificer,House Deneith Heir,X,,X,,X,,Mark of Sentinel,"Insight, Perception",One kind of gaming set
+Forge of the Artificer,House Ghallanda Heir,,X,,,X,X,Mark of Hospitality,"Insight, Persuasion",Cook's Utensils
+Forge of the Artificer,House Jorasco Heir,,X,X,,X,,Mark of Healing,"Medicine, Stealth",Herbalism Kit
+Forge of the Artificer,House Kundarek Heir,X,,X,X,,,Mark of Warding,"Arcana, Investigation",Thieves' Tools
+Forge of the Artificer,House Lyrandar Heir,X,X,,,,X,Mark of Storm,"Acrobatics, Nature",Navigator's Tools
+Forge of the Artificer,House Medani Heir,,X,,X,X,,Mark of Detection,"Insight, Investigation",Disguise Kit
+Forge of the Artificer,House Orien Heir,,X,X,X,,,Mark of Passage,"Acrobatics, Athletics",Cartographer's Tools
+Forge of the Artificer,House Phiarlan Heir,,X,,,X,X,Mark of Shadow,"Deception, Stealth",Disguise Kit
+Forge of the Artificer,House Sivis Heir,,,,X,X,X,Mark of Scribing,"History, Perception",Calligrapher's Supplies
+Forge of the Artificer,House Tharashk Heir,,,X,X,X,,Mark of Finding,"Perception, Survival",One kind of gaming set
+Forge of the Artificer,House Thuranni Heir,,X,,X,,X,Mark of Shadow,"Performance, Stealth",One kind of musical instrument
+Forge of the Artificer,House Vadalis Heir,,,X,,X,X,Mark of Handling,"Animal Handling, Nature",Herbalism Kit
+Forge of the Artificer,Inquisitive,,,X,X,,X,Alert,"Insight, Investigation",Thieves' Tools
+</script>
+<script type="application/json" id="feat-info-data">
+{
+  "Alert": { "url": "https://5e.tools/feats.html#alert_xphb", "description": "You gain the following benefits.\n\nInitiative Proficiency. When you roll Initiative, you can add your Proficiency Bonus to the roll.\n\nInitiative Swap. Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can't make this swap if you or the ally has the Incapacitated condition." },
+  "Crafter": { "url": "https://5e.tools/feats.html#crafter_xphb", "description": "You gain the following benefits.\n\nTool Proficiency. You gain proficiency with three different Artisan's Tools of your choice from the Fast Crafting table.\n\nDiscount. Whenever you buy a nonmagical item, you receive a 20 percent discount on it.\n\nFast Crafting. When you finish a Long Rest, you can craft one piece of gear from the Fast Crafting table, provided you have the Artisan's Tools associated with that item and have proficiency with those tools. The item lasts until you finish another Long Rest, at which point the item falls apart.\n\nFast Crafting table — Carpenter's Tools: Ladder, Torch; Leatherworker's Tools: Case, Pouch; Mason's Tools: Block and Tackle; Potter's Tools: Jug, Lamp; Smith's Tools: Ball Bearings, Bucket, Caltrops, Grappling Hook, Iron Pot; Tinker's Tools: Bell, Shovel, Tinder Box; Weaver's Tools: Basket, Rope, Net, Tent; Woodcarver's Tools: Club, Greatclub, Quarterstaff." },
+  "Healer": { "url": "https://5e.tools/feats.html#healer_xphb", "description": "You gain the following benefits.\n\nBattle Medic. If you have a Healer's Kit, you can expend one use of it and tend to a creature within 5 feet of yourself as a Utilize action. That creature can expend one of its Hit Point Dice, and you then roll that die. The creature regains a number of Hit Points equal to the roll plus your Proficiency Bonus.\n\nHealing Rerolls. Whenever you roll a die to determine the number of Hit Points you restore with a spell or with this feat's Battle Medic benefit, you can reroll the die if it rolls a 1, and you must use the new roll." },
+  "Lucky": { "url": "https://5e.tools/feats.html#lucky_xphb", "description": "You gain the following benefits.\n\nLuck Points. You have a number of Luck Points equal to your Proficiency Bonus and can spend the points on the benefits below. You regain your expended Luck Points when you finish a Long Rest.\n\nAdvantage. When you roll a d20 for a D20 Test, you can spend 1 Luck Point to give yourself Advantage on the roll.\n\nDisadvantage. When a creature rolls a d20 for an attack roll against you, you can spend 1 Luck Point to impose Disadvantage on that roll." },
+  "Magic Initiate": { "url": "https://5e.tools/feats.html#magic%20initiate_xphb", "description": "You gain the following benefits.\n\nTwo Cantrips. You learn two cantrips of your choice from the Cleric, Druid, or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat's spells (choose when you select this feat).\n\nLevel 1 Spell. Choose a level 1 spell from the same list you selected for this feat's cantrips. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have.\n\nSpell Change. Whenever you gain a new level, you can replace one of the spells you chose for this feat with a different spell of the same level from the chosen spell list.\n\nRepeatable. You can take this feat more than once, but you must choose a different spell list each time." },
+  "Musician": { "url": "https://5e.tools/feats.html#musician_xphb", "description": "You gain the following benefits.\n\nInstrument Training. You gain proficiency with three Musical Instruments of your choice.\n\nEncouraging Song. As you finish a Short or Long Rest, you can play a song on a Musical Instrument with which you have proficiency and give Heroic Inspiration to allies who hear the song. The number of allies you can affect in this way equals your Proficiency Bonus." },
+  "Savage Attacker": { "url": "https://5e.tools/feats.html#savage%20attacker_xphb", "description": "You've trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon's damage dice twice and use either roll against the target." },
+  "Skilled": { "url": "https://5e.tools/feats.html#skilled_xphb", "description": "You gain proficiency in any combination of three skills or tools of your choice.\n\nRepeatable. You can take this feat more than once." },
+  "Tavern Brawler": { "url": "https://5e.tools/feats.html#tavern%20brawler_xphb", "description": "You gain the following benefits.\n\nEnhanced Unarmed Strike. When you hit with your Unarmed Strike and deal damage, you can deal Bludgeoning damage equal to 1d4 plus your Strength modifier instead of the normal damage of an Unarmed Strike.\n\nDamage Rerolls. Whenever you roll a damage die for your Unarmed Strike, you can reroll the die if it rolls a 1, and you must use the new roll.\n\nImprovised Weaponry. You have proficiency with improvised weapons.\n\nPush. When you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can deal damage to the target and also push it 5 feet away from you. You can use this benefit only once per turn." },
+  "Tough": { "url": "https://5e.tools/feats.html#tough_xphb", "description": "Your Hit Point maximum increases by an amount equal to twice your character level when you gain this feat. Whenever you gain a character level thereafter, your Hit Point maximum increases by an additional 2 Hit Points." },
+  "Cult of the Dragon Initiate": { "url": "https://5e.tools/feats.html#cult%20of%20the%20dragon%20initiate_frhof", "description": "You gain the following benefits.\n\nDragon's Tongue. You know Draconic. If you already know Draconic when you select this feat, you instead learn one language of your choice from the language tables in the Player's Handbook or chapter 2 of this book.\n\nDragon's Terror. You can take a Magic action to instill terror in a creature you can see within 30 feet of yourself. The target must succeed on a Wisdom saving throw (DC 8 plus your Wisdom modifier and Proficiency Bonus) or have the Frightened condition until the end of your next turn. If the target succeeds on the save or when the effect ends for a target, the target is immune to this effect for 24 hours.\n\nInspired by Fear. When you cause a creature to have the Frightened condition and you are the source of its fear, you can gain Heroic Inspiration if you lack it. Once you use this benefit, you can't use it again until you finish a Short or Long Rest." },
+  "Emerald Enclave Fledgling": { "url": "https://5e.tools/feats.html#emerald%20enclave%20fledgling_frhof", "description": "You gain the following benefits.\n\nSpeak with Animals. You always have the Speak with Animals spell prepared and can cast it with any spell slots you have. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat). When you cast this spell as a Ritual, its duration is 8 hours.\n\nTag Team. When you take the Help action, you can switch places with a willing ally within 5 feet of yourself as part of that same action. This movement doesn't provoke Opportunity Attacks. You can't use this benefit if the ally has the Incapacitated condition." },
+  "Harper Agent": { "url": "https://5e.tools/feats.html#harper%20agent_frhof", "description": "You gain the following benefits.\n\nThieves' Cant. You know Thieves' Cant.\n\nInstrument Training. You gain proficiency with a Musical Instrument of your choice.\n\nDistracting Melody. When you take the Help action to assist an ally's attack roll, the enemy you're distracting can be within 30 feet of you, rather than within 5 feet of you, provided the enemy can see or hear you." },
+  "Lords' Alliance Agent": { "url": "https://5e.tools/feats.html#lords'%20alliance%20agent_frhof", "description": "You gain the following benefits.\n\nInspiring Strike. Once per turn when you score a Critical Hit against a creature, you can choose an ally within 30 feet of yourself who can see or hear you and who lacks Heroic Inspiration. That ally gains Heroic Inspiration.\n\nReassert Honor. When an enemy you can see deals damage to an ally of yours that is within 5 feet of you, you have Advantage on your next attack roll against that enemy before the end of your next turn." },
+  "Purple Dragon Rook": { "url": "https://5e.tools/feats.html#purple%20dragon%20rook_frhof", "description": "You gain the following benefits.\n\nEntreat. You gain proficiency in one of the following skills: Insight, Performance, or Persuasion.\n\nRallying Cry. When you roll Initiative and don't have the Incapacitated condition, you can choose a number of creatures equal to your Proficiency Bonus that you can see within 30 feet of yourself. Those creatures gain Heroic Inspiration.\n\nOnce you use this benefit, you can't do so again until you finish a Long Rest." },
+  "Spellfire Spark": { "url": "https://5e.tools/feats.html#spellfire%20spark_frhof", "description": "You gain the following benefits.\n\nMagic Absorption. Once per turn, when you take damage from a spell or magical effect, you reduce the total damage taken by 1d4. You can't use this benefit if you have the Incapacitated condition.\n\nSpellfire Flame. You learn the Sacred Flame cantrip. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat). You can also cast this cantrip as a Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest." },
+  "Tyro of the Gauntlet": { "url": "https://5e.tools/feats.html#tyro%20of%20the%20gauntlet_frhof", "description": "You gain the following benefits.\n\nStand as One. When an ally within 5 feet of you is subjected to an effect that would push or pull it, you can take a Reaction to prevent that ally from being pushed or pulled. To receive this benefit, the ally can't have the Incapacitated condition.\n\nVigilant. When you take the Ready action, the next attack roll made against you has Disadvantage before the start of your next turn." },
+  "Zhentarim Ruffian": { "url": "https://5e.tools/feats.html#zhentarim%20ruffian_frhof", "description": "You gain the following benefits.\n\nExploit Opening. When you roll damage for an Opportunity Attack, you can roll the damage dice twice and use either roll against the target.\n\nFamily First. If you have Heroic Inspiration when you roll Initiative, you can expend it to give yourself and your allies Advantage on that Initiative roll." },
+  "Aberrant Dragonmark": { "url": "https://5e.tools/feats.html#aberrant%20dragonmark_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nAberrant Fortitude. When you fail a Constitution saving throw, you can take a Reaction to roll 1d4 and add the number rolled to the save, potentially turning the failure into a success. Once you've used this benefit, you can't use it again until you finish a Long Rest.\n\nAberrant Magic. You know one cantrip of your choice from the Sorcerer spell list. Also, choose a level 1 spell from that spell list. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Short or Long Rest. You can also cast this spell using any spell slots you have. Constitution is your spellcasting ability for this spell.\n\nAberrant Surge. When you cast the level 1 spell from this feat, you can expend one of your Hit Point Dice and roll it. If you roll an even number, you gain a number of Temporary Hit Points equal to the number rolled. If you roll an odd number, one creature within 30 feet of you (not including you) takes Force damage equal to the number rolled. If no other creatures are in range, you take the damage." },
+  "Mark of Detection": { "url": "https://5e.tools/feats.html#mark%20of%20detection_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nDeductive Intuition. When you make an Intelligence (Investigation) or Wisdom (Insight) check, you can roll 1d4 and add the number rolled to the ability check.\n\nMagical Detection. You always have the Detect Magic and Detect Poison and Disease spells prepared. You can cast each spell once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast these spells using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose when you select this feat).\n\nWhen you reach character level 3, you also always have the See Invisibility spell prepared and can cast it the same way.\n\nSpells of the Mark. If you have the Spellcasting or Pact Magic feature, the spells on the Mark of Detection Spells table are added to that feature's spell list.\n\nMark of Detection Spells — 1: Detect Evil and Good, Identify; 2: Detect Thoughts, Find Traps; 3: Clairvoyance, Nondetection; 4: Arcane Eye, Divination; 5: Legend Lore." },
+  "Mark of Finding": { "url": "https://5e.tools/feats.html#mark%20of%20finding_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nHunter's Intuition. When you make a Wisdom (Perception or Survival) check, you can roll 1d4 and add the number rolled to the ability check.\n\nFinder's Magic. You always have the Hunter's Mark spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat).\n\nWhen you reach character level 3, you also always have the Locate Object spell prepared and can cast it the same way.\n\nSpells of the Mark. If you have the Spellcasting or Pact Magic feature, the spells on the Mark of Finding Spells table are added to that feature's spell list.\n\nMark of Finding Spells — 1: Faerie Fire, Longstrider; 2: Locate Animals or Plants, Mind Spike; 3: Clairvoyance, Speak with Plants; 4: Divination, Locate Creature; 5: Commune with Nature." },
+  "Mark of Handling": { "url": "https://5e.tools/feats.html#mark%20of%20handling_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nWild Intuition. When you make an Intelligence (Nature) or Wisdom (Animal Handling) check, you can roll 1d4 and add the number rolled to the ability check.\n\nPrimal Connection. You always have the Animal Friendship and Speak with Animals spells prepared. You can cast each spell once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast these spells using any spell slots you have. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose when you select this feat).\n\nMonstrous Connections. When you reach character level 3, you can target a Monstrosity when you cast Animal Friendship or Speak with Animals if the creature's Intelligence score is 3 or lower.\n\nSpells of the Mark. If you have the Spellcasting or Pact Magic feature, the spells on the Mark of Handling Spells table are added to that feature's spell list.\n\nMark of Handling Spells — 1: Command, Find Familiar; 2: Beast Sense, Calm Emotions; 3: Beacon of Hope, Conjure Animals; 4: Aura of Life, Dominate Beast; 5: Awaken." },
+  "Mark of Healing": { "url": "https://5e.tools/feats.html#mark%20of%20healing_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nMedical Intuition. When you make a Wisdom (Medicine) check or an ability check using a Herbalism Kit, you can roll 1d4 and add the number rolled to the ability check.\n\nHealing Touch. You always have the Cure Wounds spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose when you select this feat).\n\nWhen you reach character level 3, you also always have the Lesser Restoration spell prepared and can cast it the same way.\n\nSpells of the Mark. If you have the Spellcasting or Pact Magic feature, the spells on the Mark of Healing Spells table are added to that feature's spell list.\n\nMark of Healing Spells — 1: False Life, Healing Word; 2: Arcane Vigor, Prayer of Healing; 3: Aura of Vitality, Mass Healing Word; 4: Aura of Life, Aura of Purity; 5: Greater Restoration." },
+  "Mark of Hospitality": { "url": "https://5e.tools/feats.html#mark%20of%20hospitality_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nEver Hospitable. When you make a Charisma (Persuasion) check or an ability check using Brewer's Supplies or Cook's Utensils, you can roll 1d4 and add the number rolled to the ability check.\n\nInnkeeper's Magic. You always have the Purify Food and Drink and Unseen Servant spells prepared. You can cast each spell once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast these spells using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose when you select this feat).\n\nWhen you reach character level 3, you also always have the Calm Emotions spell prepared and can cast it the same way.\n\nSpells of the Mark. If you have the Spellcasting or Pact Magic feature, the spells on the Mark of Hospitality Spells table are added to that feature's spell list.\n\nMark of Hospitality Spells — 1: Goodberry, Sleep; 2: Aid, Enhance Ability; 3: Create Food and Water, Leomund's Tiny Hut; 4: Aura of Purity, Mordenkainen's Private Sanctum; 5: Hallow." },
+  "Mark of Making": { "url": "https://5e.tools/feats.html#mark%20of%20making_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nArtisan's Intuition. When you make an Intelligence (Arcana) check or an ability check using Artisan's Tools, you can roll 1d4 and add the number rolled to the ability check.\n\nSpellsmith. You know the Mending cantrip. You also always have the Magic Weapon spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast it using any spell slots you have. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose when you select this feat).\n\nSpells of the Mark. If you have the Spellcasting or Pact Magic class feature, the spells on the Mark of Making Spells table are added to that feature's spell list.\n\nMark of Making Spells — 1: Identify, Tenser's Floating Disk; 2: Continual Flame, Spiritual Weapon; 3: Conjure Barrage, Elemental Weapon; 4: Fabricate, Stone Shape; 5: Creation." },
+  "Mark of Passage": { "url": "https://5e.tools/feats.html#mark%20of%20passage_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nCourier's Speed. Your Speed increases by 5 feet.\n\nIntuitive Motion. When you make a Strength (Athletics) or Dexterity (Acrobatics) check, you can roll 1d4 and add the number rolled to the ability check.\n\nMagical Passage. You always have the Misty Step spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast it using any spell slots you have. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat).\n\nSpells of the Mark. If you have the Spellcasting or Pact Magic feature, the spells on the Mark of Passage Spells table are added to that feature's spell list.\n\nMark of Passage Spells — 1: Expeditious Retreat, Jump; 2: Find Steed, Pass without Trace; 3: Blink, Phantom Steed; 4: Dimension Door, Freedom of Movement; 5: Teleportation Circle." },
+  "Mark of Scribing": { "url": "https://5e.tools/feats.html#mark%20of%20scribing_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nGifted Scribe. When you make an Intelligence (History) check or an ability check using Calligrapher's Supplies, you can roll 1d4 and add the number rolled to the ability check.\n\nScribe's Insight. You know the Message cantrip. You also always have the Comprehend Languages spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat).\n\nWhen you reach character level 3, you also always have the Magic Mouth spell prepared and can cast it the same way.\n\nSpells of the Mark. If you have the Spellcasting or Pact Magic class feature, the spells on the Mark of Scribing Spells table are added to that feature's spell list.\n\nMark of Scribing Spells — 1: Command, Illusory Script; 2: Animal Messenger, Silence; 3: Sending, Tongues; 4: Arcane Eye, Confusion; 5: Dream." },
+  "Mark of Sentinel": { "url": "https://5e.tools/feats.html#mark%20of%20sentinel_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nSentinel's Intuition. When you make a Wisdom (Insight or Perception) check, you can roll 1d4 and add the number rolled to the ability check.\n\nGuardian's Shield. You always have the Shield spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast it using any spell slots you have. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat).\n\nVigilant Guardian. When a creature you can see within 5 feet of you is hit by an attack roll, you can take a Reaction to swap places with that creature, and you are hit by the attack instead. You can use this feature a number of times equal to your Proficiency Bonus and regain all expended uses when you finish a Long Rest.\n\nSpells of the Mark. If you have the Spellcasting or Pact Magic class feature, the spells on the Mark of Sentinel Spells table are added to that feature's spell list.\n\nMark of Sentinel Spells — 1: Compelled Duel, Shield of Faith; 2: Warding Bond, Zone of Truth; 3: Counterspell, Protection from Energy; 4: Death Ward, Guardian of Faith; 5: Bigby's Hand." },
+  "Mark of Shadow": { "url": "https://5e.tools/feats.html#mark%20of%20shadow_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nCunning Intuition. When you make a Dexterity (Stealth) or Charisma (Performance) check, you can roll 1d4 and add the number rolled to the ability check.\n\nShape Shadows. You know the Minor Illusion cantrip. You also always have the Invisibility spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose when you select this feat).\n\nSpells of the Mark. If you have the Spellcasting or Pact Magic feature, the spells on the Mark of Shadow Spells table are added to that feature's spell list.\n\nMark of Shadow Spells — 1: Disguise Self, Silent Image; 2: Darkness, Pass without Trace; 3: Clairvoyance, Major Image; 4: Greater Invisibility, Hallucinatory Terrain; 5: Mislead." },
+  "Mark of Storm": { "url": "https://5e.tools/feats.html#mark%20of%20storm_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nWindwright's Intuition. When you make a Dexterity (Acrobatics) check or an ability check using Navigator's Tools, you can roll 1d4 and add the number rolled to the ability check.\n\nStorm's Boon. You have Resistance to Lightning damage.\n\nStorm Magic. You know the Thunderclap cantrip. When you reach character level 3, you also always have the Gust of Wind spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose when you select this feat).\n\nSpells of the Mark. If you have the Spellcasting or Pact Magic feature, the spells on the Mark of Storm Spells table are added to that feature's spell list.\n\nMark of Storm Spells — 1: Feather Fall, Fog Cloud; 2: Levitate, Shatter; 3: Sleet Storm, Wind Wall; 4: Conjure Minor Elementals, Control Water; 5: Conjure Elemental." },
+  "Mark of Warding": { "url": "https://5e.tools/feats.html#mark%20of%20warding_efa", "description": "Prerequisite: Eberron Campaign, can't have another Dragonmark Feat\n\nYou gain the following benefits.\n\nWarder's Intuition. When you make an Intelligence (Investigation) check or an ability check using Thieves' Tools, you can roll 1d4 and add the number rolled to the ability check.\n\nWards and Seals. You always have the Alarm and Mage Armor spells prepared. You can cast each spell once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast these spells using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose when you select this feat).\n\nWhen you reach character level 3, you also always have the Arcane Lock spell prepared and can cast it the same way.\n\nSpells of the Mark. If you have the Spellcasting or Pact Magic feature, the spells on the Mark of Warding Spells table are added to that feature's spell list.\n\nMark of Warding Spells — 1: Armor of Agathys, Sanctuary; 2: Knock, Nystul's Magic Aura; 3: Glyph of Warding, Magic Circle; 4: Leomund's Secret Chest, Mordenkainen's Faithful Hound; 5: Antilife Shell." }
+}
+</script>
+<script>
+(function () {
+'use strict';
+
+/* ============ Theme toggle ============ */
+var THEME_KEY = 'ds-theme';
+var themeRoot = document.documentElement;
+var themeMeta = document.querySelector('meta[name="color-scheme"]');
+var themeMq = window.matchMedia('(prefers-color-scheme: dark)');
+function themeReflect(mode) {
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (group) {
+    group.querySelectorAll('[data-theme-option]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-option') === mode));
+    });
+  });
+}
+function applyThemeMode(mode, persist) {
+  var dark = mode === 'dark' || (mode === 'system' && themeMq.matches);
+  themeRoot.classList.toggle('dark', dark);
+  themeRoot.dataset.themeMode = mode;
+  if (themeMeta) themeMeta.setAttribute('content', mode === 'system' ? 'light dark' : mode);
+  var themeColorMeta = document.getElementById('theme-color-meta');
+  if (themeColorMeta) themeColorMeta.setAttribute('content', dark ? '#241a2e' : '#fbf8f5');
+  if (persist) {
+    try {
+      if (mode === 'system') localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, mode);
+    } catch (e) {}
+  }
+  themeReflect(mode);
+}
+function currentThemeMode() {
+  var m = themeRoot.dataset.themeMode;
+  return m === 'light' || m === 'dark' || m === 'system' ? m : 'system';
+}
+document.querySelectorAll('[data-theme-toggle]').forEach(function (group) {
+  group.addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-theme-option]');
+    if (!btn) return;
+    applyThemeMode(btn.getAttribute('data-theme-option'), true);
+  });
+});
+function onMediaChange(mq, handler) {
+  if (typeof mq.addEventListener === 'function') mq.addEventListener('change', handler);
+  else if (typeof mq.addListener === 'function') mq.addListener(handler);
+}
+onMediaChange(themeMq, function () {
+  if (currentThemeMode() === 'system') applyThemeMode('system', false);
+});
+window.addEventListener('storage', function (event) {
+  if (event.key !== THEME_KEY) return;
+  var v = event.newValue;
+  applyThemeMode(v === 'light' || v === 'dark' ? v : 'system', false);
+});
+applyThemeMode(currentThemeMode(), false);
+
+/* ============ Header mobile disclosure ============ */
+var siteHeader = document.getElementById('sitehead');
+var navToggle = document.getElementById('nav-toggle');
+siteHeader.classList.add('is-enhanced');
+navToggle.hidden = false;
+function setNavOpen(open) {
+  navToggle.setAttribute('aria-expanded', String(open));
+}
+function closeNav(returnFocus) {
+  if (navToggle.getAttribute('aria-expanded') === 'true') {
+    setNavOpen(false);
+    if (returnFocus) navToggle.focus();
+  }
+}
+navToggle.addEventListener('click', function () {
+  setNavOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+});
+document.addEventListener('click', function (event) {
+  if (!siteHeader.contains(event.target)) closeNav(false);
+});
+siteHeader.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape') closeNav(true);
+});
+siteHeader.addEventListener('focusout', function (event) {
+  if (event.relatedTarget && !siteHeader.contains(event.relatedTarget)) closeNav(false);
+});
+document.querySelectorAll('#site-nav-panel a').forEach(function (link) {
+  link.addEventListener('click', function () { closeNav(false); });
+});
+onMediaChange(window.matchMedia('(min-width: 56rem)'), function (event) {
+  if (event.matches) closeNav(false);
+});
+
+/* ============ Data: parse the embedded sheet ============ */
+var ABILITIES = [
+  { code: 'STR', name: 'Strength' },
+  { code: 'DEX', name: 'Dexterity' },
+  { code: 'CON', name: 'Constitution' },
+  { code: 'INT', name: 'Intelligence' },
+  { code: 'WIS', name: 'Wisdom' },
+  { code: 'CHA', name: 'Charisma' }
+];
+var SOURCE_META = {
+  phb: { label: "Player's Handbook", short: 'PHB' },
+  hof: { label: 'Heroes of Faerûn', short: 'HoF' },
+  fota: { label: 'Eberron: Forge of the Artificer', short: 'FotA' }
+};
+var RAW_SOURCE_KEY = {
+  "Player's Handbook": 'phb',
+  'Heroes of Faerun': 'hof',
+  'Forge of the Artificer': 'fota'
+};
+function parseCSV(text) {
+  var rows = [], row = [], field = '', inQuotes = false, i, ch;
+  for (i = 0; i < text.length; i++) {
+    ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else field += ch;
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(field); field = '';
+    } else if (ch === '\n') {
+      row.push(field); field = '';
+      rows.push(row); row = [];
+    } else if (ch !== '\r') {
+      field += ch;
+    }
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+function slugify(value) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+function stripAccents(value) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function (ch) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+  });
+}
+function pad2(n) { return String(n).padStart(2, '0'); }
+
+var sheetText = document.getElementById('sheet-data').textContent.trim();
+var sheetRows = parseCSV(sheetText).slice(1).filter(function (row) { return row.length > 1 && row[1]; });
+var BACKGROUNDS = sheetRows.map(function (row, i) {
+  var sourceKey = RAW_SOURCE_KEY[row[0].trim()] || 'phb';
+  var skills = row[9].split(',').map(function (s) {
+    var skill = s.trim();
+    return skill === 'Investigaiton' ? 'Investigation' : skill;
+  }).filter(Boolean);
+  var tool = row[10].trim();
+  if (tool === "One kind of artisan's Tools") tool = "One kind of Artisan's Tools";
+  var abilities = ABILITIES.map(function (a, j) { return row[2 + j].trim() === 'X' ? a.code : null; }).filter(Boolean);
+  return {
+    index: i + 1,
+    id: 'bg-' + pad2(i + 1),
+    name: row[1].trim(),
+    slug: slugify(row[1].trim()),
+    sourceKey: sourceKey,
+    sourceLabel: SOURCE_META[sourceKey].label,
+    sourceShort: SOURCE_META[sourceKey].short,
+    abilities: abilities,
+    feat: row[8].trim(),
+    skills: skills,
+    tool: tool
+  };
+});
+BACKGROUNDS.forEach(function (bg) {
+  var abilityNames = ABILITIES.filter(function (a) { return bg.abilities.includes(a.code); }).map(function (a) { return a.name; });
+  bg._haystack = stripAccents([bg.name, bg.sourceLabel, bg.sourceShort, bg.sourceKey, bg.feat,
+    bg.skills.join(' '), bg.tool, bg.abilities.join(' '), abilityNames.join(' ')].join(' '));
+});
+var bySlug = new Map(BACKGROUNDS.map(function (bg) { return [bg.slug, bg]; }));
+
+var GENERAL_FEATS = ['Alert', 'Crafter', 'Healer', 'Lucky', 'Magic Initiate (Cleric)', 'Magic Initiate (Druid)', 'Magic Initiate (Wizard)', 'Musician', 'Savage Attacker', 'Skilled', 'Tavern Brawler', 'Tough'];
+var FACTION_FEATS = ['Cult of the Dragon Initiate', 'Emerald Enclave Fledgling', 'Harper Agent', "Lords' Alliance Agent", 'Purple Dragon Rook', 'Spellfire Spark', 'Tyro of the Gauntlet', 'Zhentarim Ruffian'];
+var FEAT_META = {
+  general: { label: 'General', desc: "Core feats from the 2024 Player's Handbook. Several reappear in Heroes of Faerûn and Eberron: Forge of the Artificer." },
+  faction: { label: 'Faction & setting', desc: 'Feats tied to factions and places in Heroes of Faerûn.' },
+  dragonmark: { label: 'Dragonmarks', desc: 'Dragonmark and aberrant feats from Eberron: Forge of the Artificer.' }
+};
+function featCategory(name) {
+  if (GENERAL_FEATS.includes(name)) return 'general';
+  if (FACTION_FEATS.includes(name)) return 'faction';
+  return 'dragonmark';
+}
+var FEAT_BY_NAME = new Map();
+BACKGROUNDS.forEach(function (bg) {
+  if (!FEAT_BY_NAME.has(bg.feat)) {
+    FEAT_BY_NAME.set(bg.feat, { name: bg.feat, category: featCategory(bg.feat), backgrounds: [] });
+  }
+  FEAT_BY_NAME.get(bg.feat).backgrounds.push(bg);
+});
+var FEATS = Array.from(FEAT_BY_NAME.values());
+FEATS.forEach(function (f) { f.count = f.backgrounds.length; });
+var FEATS_BY_CAT = { general: [], faction: [], dragonmark: [] };
+FEATS.forEach(function (f) { FEATS_BY_CAT[f.category].push(f); });
+['general', 'faction', 'dragonmark'].forEach(function (cat) {
+  FEATS_BY_CAT[cat].sort(function (a, b) { return a.name.localeCompare(b.name); });
+});
+
+var FEAT_5E = JSON.parse(document.getElementById('feat-info-data').textContent);
+function featInfo(name) {
+  if (Object.prototype.hasOwnProperty.call(FEAT_5E, name)) return FEAT_5E[name];
+  var base = name.replace(/\s*\((Cleric|Druid|Wizard)\)$/, '');
+  return Object.prototype.hasOwnProperty.call(FEAT_5E, base) ? FEAT_5E[base] : null;
+}
+function featLinkHTML(info, label) {
+  return '<a class="ds-link feat-link" href="' + escapeHTML(info.url) + '" target="_blank" rel="noopener">' + label +
+    ' <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>';
+}
+
+FEATS.forEach(function (f) {
+  f._haystack = stripAccents([f.name, (featInfo(f.name) || {}).description || '', FEAT_META[f.category].label, f.backgrounds.map(function (b) { return b.name + ' ' + b.sourceLabel + ' ' + b.sourceShort; }).join(' ')].join(' ')).toLowerCase();
+});
+
+/* Data verification (51 / 33 / 20 and friends) */
+(function verifyData() {
+  var bySource = { phb: 0, hof: 0, fota: 0 };
+  var byAbility = { STR: 0, DEX: 0, CON: 0, INT: 0, WIS: 0, CHA: 0 };
+  var triples = new Map();
+  BACKGROUNDS.forEach(function (bg) {
+    bySource[bg.sourceKey]++;
+    bg.abilities.forEach(function (code) { byAbility[code]++; });
+    var key = bg.abilities.join('+');
+    triples.set(key, (triples.get(key) || 0) + 1);
+  });
+  var repeats = FEATS.filter(function (f) { return f.count > 1; }).length;
+  var maxTriple = Math.max.apply(null, Array.from(triples.values()));
+  var summary = {
+    backgrounds: BACKGROUNDS.length, uniqueFeats: FEATS.length, sources: bySource,
+    abilityCounts: byAbility, triples: triples.size, maxTriple: maxTriple, repeatingFeats: repeats
+  };
+  var expectedAbility = { STR: 22, DEX: 26, CON: 25, INT: 27, WIS: 26, CHA: 27 };
+  var ok = BACKGROUNDS.length === 51 && FEATS.length === 33 && triples.size === 20 &&
+    bySource.phb === 16 && bySource.hof === 18 && bySource.fota === 17 && repeats === 10 && maxTriple === 4 &&
+    Object.keys(expectedAbility).every(function (k) { return byAbility[k] === expectedAbility[k]; });
+  if (!ok) console.error('Origin Index data check FAILED', summary);
+  else console.info('Origin Index data check passed', summary);
+})();
+
+/* ============ Shared rendering helpers ============ */
+function abilityNamesOf(bg) {
+  return ABILITIES.filter(function (a) { return bg.abilities.includes(a.code); }).map(function (a) { return a.name; });
+}
+function pipsHTML(bg, size) {
+  var pips = ABILITIES.map(function (a) {
+    var on = bg.abilities.includes(a.code);
+    return '<span class="pip' + (on ? ' is-on' : '') + '" aria-hidden="true">' + a.code + '</span>';
+  }).join('');
+  return '<span class="pips' + (size === 'lg' ? ' pips--lg' : '') + '" role="img" aria-label="Abilities: ' +
+    escapeHTML(abilityNamesOf(bg).join(', ')) + '">' + pips + '</span>';
+}
+function sourceBadgeHTML(bg) {
+  return '<span class="source-badge"><span class="source-dot" aria-hidden="true"></span>' +
+    escapeHTML(bg.sourceLabel) + '</span>';
+}
+function cardHTML(bg, prefix) {
+  var skills = bg.skills.map(function (s) { return '<span class="trait-chip">' + escapeHTML(s) + '</span>'; }).join('');
+  return '<article class="origin-card origin-card--quiet" data-voice="quiet" data-source="' + bg.sourceKey + '" aria-labelledby="card-title-' + prefix + '-' + bg.slug + '">' +
+    '<span class="origin-card__spine" aria-hidden="true"></span>' +
+    '<div class="origin-card__body">' +
+    '<div class="origin-card__head">' + sourceBadgeHTML(bg) +
+    '<span class="origin-card__no">No. ' + pad2(bg.index) + '</span></div>' +
+    '<h3 class="origin-card__title" id="card-title-' + prefix + '-' + bg.slug + '"><button type="button" class="origin-card__btn" data-open-bg="' + bg.slug + '">' +
+    escapeHTML(bg.name) + '<span class="sr-only"> — open background card</span></button></h3>' +
+    pipsHTML(bg) +
+    '<div><p class="eyebrow">Origin feat</p><p class="origin-card__feat">' + escapeHTML(bg.feat) + '</p></div>' +
+    '<div><p class="eyebrow">Skills</p><div class="chip-row">' + skills + '</div></div>' +
+    '<div><p class="eyebrow">Tool</p><p class="meta-text">' + escapeHTML(bg.tool) + '</p></div>' +
+    '<span class="origin-card__cue" aria-hidden="true">Open card <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>' +
+    '</div></article>';
+}
+
+/* ============ Backgrounds directory ============ */
+var bgState = { query: '', source: 'all', abilities: new Set(), view: 'cards', sortKey: 'name', sortDir: 1 };
+var bgSearchEl = document.getElementById('bg-search');
+var bgClearSearchEl = document.getElementById('bg-clear-search');
+var bgCountEl = document.getElementById('bg-count');
+var bgSummaryEl = document.getElementById('bg-active-summary');
+var bgClearBtn = document.getElementById('bg-clear-filters');
+var bgCardsEl = document.getElementById('bg-cards');
+var bgTableAreaEl = document.getElementById('bg-table-area');
+var bgTableBodyEl = document.getElementById('bg-table-body');
+var bgSortStatusEl = document.getElementById('bg-sort-status');
+var bgSortEl = document.getElementById('bg-sort');
+var bgEmptyEl = document.getElementById('bg-empty');
+var SORT_LABELS = { name: 'Background', source: 'Source', feat: 'Origin feat', skills: 'Skills', tool: 'Tool' };
+var SORT_VALUES = {
+  name: function (bg) { return bg.name; },
+  source: function (bg) { return bg.sourceLabel; },
+  feat: function (bg) { return bg.feat; },
+  skills: function (bg) { return bg.skills.join(', '); },
+  tool: function (bg) { return bg.tool; }
+};
+function filteredBackgrounds() {
+  var terms = stripAccents(bgState.query.trim()).split(/\s+/).filter(Boolean);
+  return BACKGROUNDS.filter(function (bg) {
+    if (bgState.source !== 'all' && bg.sourceKey !== bgState.source) return false;
+    for (var code of bgState.abilities) if (!bg.abilities.includes(code)) return false;
+    for (var term of terms) if (!bg._haystack.includes(term)) return false;
+    return true;
+  });
+}
+function sortedBackgrounds(list) {
+  var valueOf = SORT_VALUES[bgState.sortKey];
+  var dir = bgState.sortDir;
+  return list.slice().sort(function (a, b) {
+    var cmp = String(valueOf(a)).localeCompare(String(valueOf(b)));
+    return cmp !== 0 ? cmp * dir : a.index - b.index;
+  });
+}
+function tableRowHTML(bg) {
+  var names = abilityNamesOf(bg).join(', ');
+  var codes = bg.abilities.join(' · ');
+  var skills = bg.skills.map(escapeHTML).join(', ');
+  return '<tr><td><button type="button" class="ds-table__openlink" data-open-bg="' + bg.slug +
+    '" aria-label="Open ' + escapeHTML(bg.name) + ' background card">' + escapeHTML(bg.name) + '</button></td>' +
+    '<td data-source="' + bg.sourceKey + '">' + sourceBadgeHTML(bg) + '</td>' +
+    '<td><span class="sr-only">' + escapeHTML(names) + '</span><span aria-hidden="true">' + escapeHTML(codes) + '</span></td>' +
+    '<td>' + escapeHTML(bg.feat) + '</td><td>' + skills + '</td><td>' + escapeHTML(bg.tool) + '</td></tr>';
+}
+function renderBackgrounds() {
+  var list = filteredBackgrounds();
+  var sorted = sortedBackgrounds(list);
+  var isEmpty = list.length === 0;
+  bgCountEl.textContent = 'Showing ' + list.length + ' of ' + BACKGROUNDS.length + ' backgrounds.';
+  var parts = [];
+  if (bgState.source !== 'all') parts.push('Source: ' + SOURCE_META[bgState.source].label);
+  if (bgState.abilities.size) {
+    var names = ABILITIES.filter(function (a) { return bgState.abilities.has(a.code); }).map(function (a) { return a.name; });
+    parts.push('Abilities include: ' + names.join(', '));
+  }
+  if (bgState.query.trim()) parts.push('Search: “' + bgState.query.trim() + '”');
+  bgSummaryEl.hidden = parts.length === 0;
+  bgSummaryEl.textContent = parts.length ? 'Filters: ' + parts.join(' · ') : '';
+  var anyFilter = bgState.query.trim() !== '' || bgState.source !== 'all' || bgState.abilities.size > 0;
+  bgClearBtn.hidden = !anyFilter;
+  bgSortEl.value = bgState.sortKey + '-' + (bgState.sortDir === 1 ? 'asc' : 'desc');
+  bgClearSearchEl.hidden = bgSearchEl.value === '';
+  bgEmptyEl.hidden = !isEmpty;
+  bgCardsEl.hidden = isEmpty || bgState.view !== 'cards';
+  bgTableAreaEl.hidden = isEmpty || bgState.view !== 'table';
+  bgCardsEl.innerHTML = sorted.map(function (bg) { return cardHTML(bg, 'bg'); }).join('');
+  bgTableBodyEl.innerHTML = sorted.map(tableRowHTML).join('');
+  document.querySelectorAll('.ds-table th[aria-sort]').forEach(function (th) { th.removeAttribute('aria-sort'); });
+  document.querySelectorAll('[data-sort-key] use').forEach(function (use) { use.setAttribute('href', '#i-arrow-up-down'); });
+  if (bgState.sortKey) {
+    var th = document.getElementById('th-' + bgState.sortKey);
+    if (th) {
+      th.setAttribute('aria-sort', bgState.sortDir === 1 ? 'ascending' : 'descending');
+      var sortUse = th.querySelector('use');
+      if (sortUse) sortUse.setAttribute('href', bgState.sortDir === 1 ? '#i-arrow-up' : '#i-arrow-down');
+    }
+  }
+}
+function clearBgFilters() {
+  bgState.query = '';
+  bgState.source = 'all';
+  bgState.abilities.clear();
+  bgSearchEl.value = '';
+  document.querySelectorAll('[data-source-filter]').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-source-filter') === 'all'));
+  });
+  document.querySelectorAll('[data-ability-filter]').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', 'false');
+  });
+  renderBackgrounds();
+  syncCurrentURL();
+  bgSearchEl.focus();
+}
+function announceSortStatus() {
+  bgSortStatusEl.textContent = 'Sorted by ' + SORT_LABELS[bgState.sortKey] + ', ' +
+    (bgState.sortDir === 1 ? 'ascending' : 'descending') + ', ' + filteredBackgrounds().length + ' rows.';
+}
+bgSearchEl.addEventListener('input', function () {
+  bgState.query = bgSearchEl.value;
+  renderBackgrounds();
+  syncCurrentURL();
+});
+bgClearSearchEl.addEventListener('click', function () {
+  bgSearchEl.value = '';
+  bgState.query = '';
+  renderBackgrounds();
+  syncCurrentURL();
+  bgSearchEl.focus();
+});
+bgClearBtn.addEventListener('click', clearBgFilters);
+document.getElementById('bg-empty-clear').addEventListener('click', clearBgFilters);
+document.querySelectorAll('[data-source-filter]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    bgState.source = btn.getAttribute('data-source-filter');
+    document.querySelectorAll('[data-source-filter]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+    renderBackgrounds();
+    syncCurrentURL();
+  });
+});
+document.querySelectorAll('[data-ability-filter]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var code = btn.getAttribute('data-ability-filter');
+    if (bgState.abilities.has(code)) bgState.abilities.delete(code);
+    else bgState.abilities.add(code);
+    btn.setAttribute('aria-pressed', String(bgState.abilities.has(code)));
+    renderBackgrounds();
+    syncCurrentURL();
+  });
+});
+document.querySelectorAll('[data-view-toggle]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    bgState.view = btn.getAttribute('data-view-toggle');
+    document.querySelectorAll('[data-view-toggle]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+    renderBackgrounds();
+    syncCurrentURL();
+  });
+});
+document.querySelectorAll('[data-sort-key]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var key = btn.getAttribute('data-sort-key');
+    if (bgState.sortKey === key) bgState.sortDir *= -1;
+    else { bgState.sortKey = key; bgState.sortDir = 1; }
+    renderBackgrounds();
+    syncCurrentURL();
+    announceSortStatus();
+  });
+});
+bgSortEl.addEventListener('change', function () {
+  var value = bgSortEl.value;
+  var sep = value.lastIndexOf('-');
+  bgState.sortKey = value.slice(0, sep);
+  bgState.sortDir = value.slice(sep + 1) === 'desc' ? -1 : 1;
+  renderBackgrounds();
+  announceSortStatus();
+  syncCurrentURL();
+});
+
+/* ============ Background dialog ============ */
+var dialogEl = document.getElementById('bg-dialog');
+var dialogPanelEl = document.getElementById('dialog-panel');
+var dialogScrollEl = document.getElementById('dialog-scroll');
+var dialogMetaEl = document.getElementById('dialog-meta');
+var dialogTitleEl = document.getElementById('bg-dialog-title');
+var dialogBodyEl = document.getElementById('bg-dialog-body');
+var currentBg = null;
+var copyTimer = null;
+function populateDialog(bg) {
+  currentBg = bg;
+  dialogEl.dataset.slug = bg.slug;
+  lastDialogSlug = bg.slug;
+  dialogPanelEl.setAttribute('data-source', bg.sourceKey);
+  dialogMetaEl.innerHTML = sourceBadgeHTML(bg) +
+    '<span class="origin-card__no">No. ' + pad2(bg.index) + ' of ' + BACKGROUNDS.length + '</span>';
+  dialogTitleEl.textContent = bg.name;
+  var feat = FEAT_BY_NAME.get(bg.feat);
+  var others = feat ? feat.backgrounds.filter(function (b) { return b !== bg; }) : [];
+  var related = others.length
+    ? '<h4 class="eyebrow dialog-subhead">Also granted by</h4><div class="related-row">' + others.map(function (b) {
+        return '<button type="button" class="related-chip" data-open-bg="' + b.slug + '" data-source="' + b.sourceKey + '" aria-label="' + escapeHTML(b.name) + ' — ' + escapeHTML(b.sourceLabel) + '">' +
+          '<span class="source-dot" aria-hidden="true"></span><span>' + escapeHTML(b.name) + '</span><span class="chip-source" aria-hidden="true">· ' + escapeHTML(b.sourceShort) + '</span></button>';
+      }).join('') + '</div>'
+    : '<p class="dialog-rule-note">Unique to this background in the sheet.</p>';
+  var skillChips = bg.skills.map(function (s) { return '<span class="trait-chip">' + escapeHTML(s) + '</span>'; }).join('');
+  var fInfo = featInfo(bg.feat);
+  var featDescHTML = '';
+  if (fInfo) {
+    var featParas = fInfo.description.split(/\n\n+/).map(function (p) { return p.trim(); }).filter(Boolean);
+    featDescHTML = '<div class="dialog-feat-desc">' + featParas.map(function (para) {
+      return '<p' + (para.indexOf('Prerequisite:') === 0 ? ' class="feat-prereq"' : '') + '>' + escapeHTML(para) + '</p>';
+    }).join('') + '</div>' + featLinkHTML(fInfo, 'Read on 5e.tools');
+  }
+  dialogBodyEl.innerHTML =
+    '<section class="dialog-section"><h3 class="eyebrow dialog-section__title">Ability scores</h3>' +
+    '<p class="dialog-lead">' + escapeHTML(abilityNamesOf(bg).join(', ')) + '</p>' +
+    '<p class="dialog-rule-note">Increase one by 2 and another by 1 — or all three by 1.</p>' +
+    pipsHTML(bg, 'lg') + '</section>' +
+    '<section class="dialog-section"><div class="ds-card dialog-feat-card">' +
+    '<h3 class="eyebrow dialog-section__title">Origin feat</h3><p class="dialog-feat-name">' + escapeHTML(bg.feat) + '</p>' + featDescHTML + '</div>' + related + '</section>' +
+    '<section class="skills-tool"><div><h3 class="eyebrow dialog-section__title">Skill proficiencies</h3>' +
+    '<div class="chip-row">' + skillChips + '</div></div>' +
+    '<div><h3 class="eyebrow dialog-section__title">Tool proficiency</h3><p class="meta-text" style="font-size:var(--type-body-size)">' + escapeHTML(bg.tool) + '</p></div></section>' +
+    '<p class="dialog-source-note" data-source="' + bg.sourceKey + '"><span class="source-dot" aria-hidden="true"></span>Source · ' +
+    escapeHTML(bg.sourceLabel) + ' · Background No. ' + pad2(bg.index) + ' of ' + BACKGROUNDS.length + '</p>' +
+    '<div class="dialog-actions">' +
+    '<textarea class="dialog-copy-fallback" id="dialog-copy-fallback" readonly hidden aria-label="Background summary text to copy manually"></textarea>' +
+    '<button type="button" class="ds-btn ds-btn--primary ds-btn--md" data-copy-summary>' +
+    '<svg class="ds-btn__icon icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy summary</button>' +
+    '<button type="button" class="ds-btn ds-btn--secondary ds-btn--md" data-close-dialog>Close</button>' +
+    '<p class="dialog-status" id="dialog-status" role="status" aria-live="polite"></p></div>';
+  dialogScrollEl.scrollTop = 0;
+  var fallbackEl = document.getElementById('dialog-copy-fallback');
+  if (fallbackEl) { fallbackEl.hidden = true; fallbackEl.value = ''; }
+  var statusEl = document.getElementById('dialog-status');
+  if (statusEl) statusEl.textContent = '';
+}
+function openDialog(slug) {
+  var bg = bySlug.get(slug);
+  if (!bg) return;
+  populateDialog(bg);
+  if (!dialogEl.open) dialogEl.showModal();
+  dialogTitleEl.focus({ preventScroll: true });
+}
+function closeDialog() {
+  if (history.state && history.state.dialogPushed) {
+    history.back();
+    return;
+  }
+  var parsed = parseHash();
+  if (parsed.view === 'backgrounds' && parsed.slug) {
+    navigateHash('#/backgrounds', { replace: true, focusHeading: true });
+    return;
+  }
+  if (dialogEl.open) dialogEl.close();
+}
+function setCopyStatus(message) {
+  var statusEl = document.getElementById('dialog-status');
+  if (!statusEl) return;
+  statusEl.textContent = message;
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(function () {
+    if (statusEl.textContent === message) statusEl.textContent = '';
+  }, 4000);
+}
+function fallbackCopy(text, done, fail) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  if (ok) done(); else fail();
+}
+function copySummary() {
+  if (!currentBg) return;
+  var text = currentBg.name + ' — ' + currentBg.sourceLabel + '\n' +
+    'Abilities: ' + abilityNamesOf(currentBg).join(', ') + ' (+2/+1 or +1/+1/+1)\n' +
+    'Origin feat: ' + currentBg.feat + '\n' +
+    'Skills: ' + currentBg.skills.join(', ') + '\n' +
+    'Tool: ' + currentBg.tool;
+  var fallbackEl = document.getElementById('dialog-copy-fallback');
+  var done = function () {
+    if (fallbackEl) { fallbackEl.hidden = true; fallbackEl.value = ''; }
+    setCopyStatus('Copied ' + currentBg.name + ' summary to clipboard.');
+  };
+  var fail = function () {
+    if (fallbackEl) {
+      fallbackEl.value = text;
+      fallbackEl.hidden = false;
+      fallbackEl.focus();
+      fallbackEl.select();
+    }
+    setCopyStatus("Couldn't copy automatically — the summary is selected below; press Ctrl+C or Cmd+C to copy.");
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done, fail); });
+  } else {
+    fallbackCopy(text, done, fail);
+  }
+}
+document.getElementById('dialog-close').addEventListener('click', function () { closeDialog(); });
+dialogEl.addEventListener('click', function (event) {
+  if (event.target === dialogEl) closeDialog();
+});
+dialogEl.addEventListener('cancel', function (event) {
+  event.preventDefault();
+  closeDialog();
+});
+dialogBodyEl.addEventListener('click', function (event) {
+  if (event.target.closest('[data-copy-summary]')) copySummary();
+  else if (event.target.closest('[data-close-dialog]')) closeDialog();
+});
+document.addEventListener('click', function (event) {
+  var opener = event.target.closest('[data-open-bg]');
+  if (!opener) return;
+  var slug = opener.getAttribute('data-open-bg');
+  var targetBg = bySlug.get(slug);
+  if (!targetBg) return;
+  if (dialogEl.open) {
+    populateDialog(targetBg);
+    history.replaceState(history.state, '', buildBackgroundsHash());
+    dialogTitleEl.focus({ preventScroll: true });
+    return;
+  }
+  var parsed = parseHash();
+  var url = parsed.view === 'backgrounds' ? buildBackgroundsHash(slug) : '#/backgrounds/' + encodeURIComponent(slug);
+  history.pushState({ dialogPushed: true }, '', url);
+  handleRoute({ focusHeading: false });
+});
+
+/* ============ Feats index ============ */
+var featState = { cat: 'all', query: '' };
+var featGroupsEl = document.getElementById('feat-groups');
+var featStatusEl = document.getElementById('feat-status');
+var featSearchEl = document.getElementById('feat-search');
+var featClearSearchEl = document.getElementById('feat-clear-search');
+var featEmptyEl = document.getElementById('feat-empty');
+function fullFeatDescriptionHTML(info) {
+  return info.description.split(/\n\n+/).map(function (p) { return p.trim(); }).filter(Boolean).map(function (para) {
+    return '<p' + (para.indexOf('Prerequisite:') === 0 ? ' class="feat-prereq"' : '') + '>' + escapeHTML(para) + '</p>';
+  }).join('');
+}
+function featCardHTML(feat) {
+  var chips = feat.backgrounds.map(function (b) {
+    return '<button type="button" class="bg-chip" data-open-bg="' + b.slug + '" data-source="' + b.sourceKey + '" aria-label="' + escapeHTML(b.name) + ' — ' + escapeHTML(b.sourceLabel) + '">' +
+      '<span class="source-dot" aria-hidden="true"></span><span>' + escapeHTML(b.name) + '</span><span class="chip-source" aria-hidden="true">· ' + escapeHTML(b.sourceShort) + '</span></button>';
+  }).join('');
+  var noun = feat.count === 1 ? 'background grants this feat' : 'backgrounds grant this feat';
+  var info = featInfo(feat.name);
+  var rules = info
+    ? '<details class="feat-card__rules"><summary><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>Rules<span class="sr-only"> for ' + escapeHTML(feat.name) + '</span></summary><div class="feat-card__rules-body">' + fullFeatDescriptionHTML(info) + featLinkHTML(info, 'Read on 5e.tools') + '</div></details>'
+    : '';
+  return '<article class="feat-card" data-cat="' + feat.category + '"><h3>' + escapeHTML(feat.name) + '</h3>' +
+    '<p class="feat-card__count"><strong>' + feat.count + '</strong> ' + noun + '</p>' +
+    '<div class="feat-card__list">' + chips + '</div>' + rules + '</article>';
+}
+function filteredFeatsForCat(cat) {
+  var terms = stripAccents(featState.query.trim()).split(/\s+/).filter(Boolean);
+  return FEATS_BY_CAT[cat].filter(function (f) {
+    return terms.every(function (term) { return f._haystack.includes(term); });
+  });
+}
+function renderFeats() {
+  var totalMatched = 0;
+  var html = ['general', 'faction', 'dragonmark'].map(function (cat) {
+    var meta = FEAT_META[cat];
+    var matched = filteredFeatsForCat(cat);
+    if (featState.cat === 'all' || featState.cat === cat) totalMatched += matched.length;
+    var hidden = (featState.cat !== 'all' && featState.cat !== cat) || matched.length === 0;
+    var cards = matched.map(featCardHTML).join('');
+    return '<section class="feat-group" data-cat="' + cat + '"' + (hidden ? ' hidden' : '') +
+      ' aria-labelledby="feat-group-title-' + cat + '">' +
+      '<div class="feat-group__head">' + '<h2 id="feat-group-title-' + cat + '">' + escapeHTML(meta.label) + '</h2></div>' +
+      '<p class="feat-group__desc">' + escapeHTML(meta.desc) + '</p>' +
+      '<div class="feat-grid">' + cards + '</div></section>';
+  }).join('');
+  featGroupsEl.innerHTML = html;
+  featStatusEl.textContent = 'Showing ' + totalMatched + ' of ' + FEATS.length + ' feats.';
+  featEmptyEl.hidden = totalMatched !== 0;
+}
+document.querySelectorAll('[data-feat-count]').forEach(function (el) {
+  var key = el.getAttribute('data-feat-count');
+  el.textContent = key === 'all' ? FEATS.length : FEATS_BY_CAT[key].length;
+});
+document.querySelectorAll('[data-feat-cat]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    featState.cat = btn.getAttribute('data-feat-cat');
+    document.querySelectorAll('[data-feat-cat]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+    renderFeats();
+    syncCurrentURL();
+  });
+});
+featSearchEl.addEventListener('input', function () {
+  featState.query = featSearchEl.value;
+  featClearSearchEl.hidden = featSearchEl.value === '';
+  renderFeats();
+  syncCurrentURL();
+});
+function clearFeatSearch() {
+  featState.query = '';
+  featSearchEl.value = '';
+  featClearSearchEl.hidden = true;
+  renderFeats();
+  syncCurrentURL();
+  featSearchEl.focus();
+}
+featClearSearchEl.addEventListener('click', clearFeatSearch);
+document.getElementById('feat-empty-clear').addEventListener('click', clearFeatSearch);
+
+/* ============ Abilities picker ============ */
+var pickedAbilities = new Set();
+var abilityButtonsEl = document.getElementById('ability-buttons');
+var abilityCountEl = document.getElementById('ability-count');
+var abilityClearEl = document.getElementById('ability-clear');
+var abilityPromptEl = document.getElementById('ability-prompt');
+var abilityPromptTitleEl = document.getElementById('ability-prompt-title');
+var abilityResultsEl = document.getElementById('ability-results');
+var abilityStatusEl = document.getElementById('ability-status');
+var abilityCardsEl = document.getElementById('ability-cards');
+abilityButtonsEl.innerHTML = ABILITIES.map(function (a) {
+  return '<button type="button" class="ability-toggle" data-ability-pick="' + a.code + '" aria-pressed="false">' +
+    '<span class="ability-toggle__row"><span class="ability-toggle__abbr">' + a.code + '</span>' +
+    '<svg class="icon ability-toggle__check" aria-hidden="true"><use href="#i-check"/></svg></span>' +
+    '<span class="ability-toggle__name">' + a.name + '</span></button>';
+}).join('');
+function updateAbilities() {
+  var n = pickedAbilities.size;
+  abilityButtonsEl.querySelectorAll('[data-ability-pick]').forEach(function (btn) {
+    var code = btn.getAttribute('data-ability-pick');
+    var isPicked = pickedAbilities.has(code);
+    btn.setAttribute('aria-pressed', String(isPicked));
+    btn.disabled = n === 3 && !isPicked;
+  });
+  abilityClearEl.disabled = n === 0;
+  var names = ABILITIES.filter(function (a) { return pickedAbilities.has(a.code); }).map(function (a) { return a.name; });
+  var matches = n === 3 ? BACKGROUNDS.filter(function (bg) {
+    return Array.from(pickedAbilities).every(function (code) { return bg.abilities.includes(code); });
+  }) : [];
+  abilityCountEl.textContent =
+    n === 0 ? '0 of 3 picked. Pick three abilities.' :
+    n === 1 ? '1 of 3 picked. Pick 2 more.' :
+    n === 2 ? '2 of 3 picked. Pick 1 more.' :
+    '3 of 3 picked. ' + (matches.length === 1 ? '1 background includes ' : matches.length + ' backgrounds include ') + names.join(', ') + '.';
+  if (n < 3) {
+    abilityPromptEl.hidden = false;
+    abilityResultsEl.hidden = true;
+    abilityPromptTitleEl.textContent =
+      n === 0 ? 'Pick three abilities to see matching backgrounds.' :
+      n === 1 ? 'Pick two more abilities.' :
+      'Pick one more ability.';
+    return;
+  }
+  abilityPromptEl.hidden = true;
+  abilityResultsEl.hidden = false;
+  abilityStatusEl.textContent = matches.length === 1
+    ? '1 background includes ' + names.join(', ') + '.'
+    : matches.length + ' backgrounds include ' + names.join(', ') + '.';
+  abilityCardsEl.innerHTML = matches.map(function (bg) { return cardHTML(bg, 'ability'); }).join('');
+}
+abilityButtonsEl.addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-ability-pick]');
+  if (!btn || btn.disabled) return;
+  var code = btn.getAttribute('data-ability-pick');
+  if (pickedAbilities.has(code)) pickedAbilities.delete(code);
+  else if (pickedAbilities.size < 3) pickedAbilities.add(code);
+  updateAbilities();
+  syncCurrentURL();
+});
+abilityClearEl.addEventListener('click', function () {
+  pickedAbilities.clear();
+  updateAbilities();
+  syncCurrentURL();
+  var firstPick = abilityButtonsEl.querySelector('[data-ability-pick]');
+  if (firstPick) firstPick.focus();
+});
+
+/* ============ Home search ============ */
+var homeSearchEl = document.getElementById('home-search');
+function runHomeSearch(query) {
+  homeSearchEl.value = query;
+  bgState.query = query;
+  bgState.source = 'all';
+  bgState.abilities.clear();
+  document.querySelectorAll('[data-source-filter]').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-source-filter') === 'all'));
+  });
+  document.querySelectorAll('[data-ability-filter]').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', 'false');
+  });
+  navigateHash(buildBackgroundsHash(), { focusHeading: false, focusSelector: '#bg-search' });
+}
+document.getElementById('home-search-form').addEventListener('submit', function (event) {
+  event.preventDefault();
+  runHomeSearch(homeSearchEl.value);
+});
+document.querySelectorAll('[data-home-search]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    runHomeSearch(btn.getAttribute('data-home-search'));
+  });
+});
+
+/* ============ Router ============ */
+var NAV_ROUTES = {
+  '#/': 'overview',
+  '#/backgrounds': 'backgrounds',
+  '#/feats': 'feats',
+  '#/abilities': 'abilities'
+};
+var TITLES = {
+  overview: 'Origin Index — Find your origin',
+  backgrounds: 'Backgrounds — Origin Index',
+  feats: 'Origin feats — Origin Index',
+  abilities: 'Abilities — Origin Index',
+  notfound: 'Page not found — Origin Index'
+};
+var HEADING_IDS = {
+  overview: 'overview-title',
+  backgrounds: 'backgrounds-title',
+  feats: 'feats-title',
+  abilities: 'abilities-title',
+  notfound: 'notfound-title'
+};
+var lastDialogSlug = null;
+function parseHash() {
+  var hash = window.location.hash || '';
+  if (hash === '' || hash === '#' || hash === '#/') return { view: 'overview', slug: null, params: new URLSearchParams() };
+  if (hash === '#main-content') return { view: '_ignore', slug: null, params: new URLSearchParams() };
+  try {
+    var raw = hash.slice(1);
+    if (raw.charAt(0) !== '/') return { view: 'notfound', slug: null, params: new URLSearchParams() };
+    var qIndex = raw.indexOf('?');
+    var path = qIndex >= 0 ? raw.slice(0, qIndex) : raw;
+    var params = new URLSearchParams(qIndex >= 0 ? raw.slice(qIndex + 1) : '');
+    var segments = path.split('/').filter(Boolean).map(function (s) { return decodeURIComponent(s); });
+    if (segments.length === 0) return { view: 'overview', slug: null, params: params };
+    if (segments[0] === 'backgrounds') {
+      if (segments.length === 1) return { view: 'backgrounds', slug: null, params: params };
+      if (segments.length === 2) return { view: 'backgrounds', slug: segments[1], params: params };
+      return { view: 'notfound', slug: null, params: params };
+    }
+    if (segments.length === 1 && (segments[0] === 'feats' || segments[0] === 'abilities')) {
+      return { view: segments[0], slug: null, params: params };
+    }
+    return { view: 'notfound', slug: null, params: params };
+  } catch (e) {
+    return { view: 'notfound', slug: null, params: new URLSearchParams() };
+  }
+}
+function parseAbilityList(value) {
+  var valid = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'];
+  if (!value) return [];
+  return value.split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(function (code, i, arr) {
+    return valid.includes(code) && arr.indexOf(code) === i;
+  });
+}
+function applyBackgroundsParams(params) {
+  bgState.query = params.get('q') || '';
+  var source = params.get('source');
+  bgState.source = (source === 'phb' || source === 'hof' || source === 'fota') ? source : 'all';
+  bgState.abilities = new Set(parseAbilityList(params.get('abilities')));
+  bgState.view = params.get('view') === 'table' ? 'table' : 'cards';
+  var sortMatch = (params.get('sort') || '').match(/^(name|source|feat|skills|tool)-(asc|desc)$/);
+  if (sortMatch) {
+    bgState.sortKey = sortMatch[1];
+    bgState.sortDir = sortMatch[2] === 'desc' ? -1 : 1;
+  } else {
+    bgState.sortKey = 'name';
+    bgState.sortDir = 1;
+  }
+  bgSearchEl.value = bgState.query;
+  bgClearSearchEl.hidden = bgSearchEl.value === '';
+  document.querySelectorAll('[data-source-filter]').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-source-filter') === bgState.source));
+  });
+  document.querySelectorAll('[data-ability-filter]').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', String(bgState.abilities.has(btn.getAttribute('data-ability-filter'))));
+  });
+  document.querySelectorAll('[data-view-toggle]').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-view-toggle') === bgState.view));
+  });
+  renderBackgrounds();
+}
+function applyFeatsParams(params) {
+  featState.query = params.get('q') || '';
+  var cat = params.get('cat');
+  featState.cat = (cat === 'general' || cat === 'faction' || cat === 'dragonmark') ? cat : 'all';
+  featSearchEl.value = featState.query;
+  featClearSearchEl.hidden = featSearchEl.value === '';
+  document.querySelectorAll('[data-feat-cat]').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-feat-cat') === featState.cat));
+  });
+  renderFeats();
+}
+function applyAbilitiesParams(params) {
+  pickedAbilities.clear();
+  parseAbilityList(params.get('abilities')).slice(0, 3).forEach(function (code) { pickedAbilities.add(code); });
+  updateAbilities();
+}
+function buildBackgroundsHash(slugOverride) {
+  var slug = slugOverride || (dialogEl.open ? dialogEl.dataset.slug : null);
+  var path = '#/backgrounds' + (slug ? '/' + encodeURIComponent(slug) : '');
+  var params = new URLSearchParams();
+  if (bgState.query) params.set('q', bgState.query);
+  if (bgState.source !== 'all') params.set('source', bgState.source);
+  if (bgState.abilities.size) params.set('abilities', ABILITIES.filter(function (a) { return bgState.abilities.has(a.code); }).map(function (a) { return a.code; }).join(','));
+  if (bgState.view === 'table') params.set('view', 'table');
+  if (bgState.sortKey && !(bgState.sortKey === 'name' && bgState.sortDir === 1)) params.set('sort', bgState.sortKey + '-' + (bgState.sortDir === 1 ? 'asc' : 'desc'));
+  var qs = params.toString();
+  return qs ? path + '?' + qs : path;
+}
+function buildFeatsHash() {
+  var params = new URLSearchParams();
+  if (featState.query) params.set('q', featState.query);
+  if (featState.cat !== 'all') params.set('cat', featState.cat);
+  var qs = params.toString();
+  return '#/feats' + (qs ? '?' + qs : '');
+}
+function buildAbilitiesHash() {
+  var codes = ABILITIES.filter(function (a) { return pickedAbilities.has(a.code); }).map(function (a) { return a.code; });
+  return '#/abilities' + (codes.length ? '?abilities=' + codes.join(',') : '');
+}
+function syncURL(hash) {
+  if (window.location.hash !== hash) history.replaceState(history.state, '', hash);
+}
+function syncCurrentURL() {
+  var parsed = parseHash();
+  if (parsed.view === 'backgrounds') syncURL(buildBackgroundsHash());
+  else if (parsed.view === 'feats') syncURL(buildFeatsHash());
+  else if (parsed.view === 'abilities') syncURL(buildAbilitiesHash());
+}
+function navigateHash(hash, opts) {
+  if (opts && opts.replace) history.replaceState(history.state, '', hash);
+  else history.pushState(null, '', hash);
+  handleRoute({ focusHeading: !(opts && opts.replace), focusSelector: opts && opts.focusSelector, fromHistory: false });
+}
+function setNotFoundTexts(kind) {
+  var eyebrowEl = document.getElementById('notfound-eyebrow');
+  var titleEl = document.getElementById('notfound-title');
+  var ledeEl = document.getElementById('notfound-lede');
+  if (kind === 'background') {
+    eyebrowEl.textContent = 'Not in the index';
+    titleEl.textContent = 'Background not found';
+    ledeEl.textContent = "That background isn't in the sheet. Check the link, or browse all 51 backgrounds.";
+  } else {
+    eyebrowEl.textContent = 'Off the map';
+    titleEl.textContent = 'Page not found';
+    ledeEl.textContent = "We couldn't find that page in the index.";
+  }
+}
+function showView(view) {
+  document.querySelectorAll('.view').forEach(function (section) {
+    section.hidden = section.getAttribute('data-view') !== view;
+  });
+  document.querySelectorAll('[data-nav-link]').forEach(function (link) {
+    var target = NAV_ROUTES[link.getAttribute('href')];
+    if (target === view) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  closeNav(false);
+  window.scrollTo(0, 0);
+}
+function handleRoute(options) {
+  options = options || {};
+  var parsed = parseHash();
+  if (parsed.view === '_ignore') return;
+  var view = parsed.view;
+  var wasDialogOpen = dialogEl.open;
+  var closedSlug = lastDialogSlug;
+  if (view === 'backgrounds') applyBackgroundsParams(parsed.params);
+  else if (view === 'feats') applyFeatsParams(parsed.params);
+  else if (view === 'abilities') applyAbilitiesParams(parsed.params);
+  var dialogSlugToOpen = null;
+  if (parsed.view === 'backgrounds' && parsed.slug) {
+    if (bySlug.has(parsed.slug)) dialogSlugToOpen = parsed.slug;
+    else { view = 'notfound'; setNotFoundTexts('background'); }
+  }
+  if (view === 'notfound' && parsed.view !== 'backgrounds') setNotFoundTexts('page');
+  if (dialogSlugToOpen) {
+    var targetBg = bySlug.get(dialogSlugToOpen);
+    if (!(dialogEl.open && currentBg === targetBg)) populateDialog(targetBg);
+  } else if (dialogEl.open) {
+    dialogEl.close();
+  }
+  showView(view);
+  var openedFresh = false;
+  if (dialogSlugToOpen && !dialogEl.open) { dialogEl.showModal(); openedFresh = true; }
+  if (openedFresh) dialogTitleEl.focus({ preventScroll: true });
+  if (dialogSlugToOpen) {
+    document.title = bySlug.get(dialogSlugToOpen).name + ' — Origin Index';
+  } else if (view === 'notfound' && parsed.view === 'backgrounds' && parsed.slug) {
+    document.title = 'Background not found — Origin Index';
+  } else {
+    document.title = TITLES[view];
+  }
+  if (options.initial || dialogSlugToOpen) return;
+  var focused = false;
+  if (options.focusSelector) {
+    var focusEl = document.querySelector(options.focusSelector);
+    if (focusEl && focusEl.getClientRects().length) { focusEl.focus({ preventScroll: true }); focused = true; }
+  }
+  if (!focused && wasDialogOpen && closedSlug) {
+    var openerBtn = null;
+    document.querySelectorAll('[data-open-bg]').forEach(function (btn) {
+      if (!openerBtn && btn.getAttribute('data-open-bg') === closedSlug && btn.getClientRects().length) openerBtn = btn;
+    });
+    if (openerBtn) { openerBtn.focus({ preventScroll: true }); focused = true; }
+  }
+  if (!focused && options.focusHeading) {
+    var heading = document.getElementById(HEADING_IDS[view]);
+    if (heading) heading.focus({ preventScroll: true });
+  }
+}
+window.addEventListener('hashchange', function () {
+  handleRoute({ focusHeading: true });
+});
+document.getElementById('skip-link').addEventListener('click', function (event) {
+  event.preventDefault();
+  var main = document.getElementById('main-content');
+  main.focus({ preventScroll: false });
+  window.scrollTo(0, 0);
+});
+
+/* ============ Stats & init ============ */
+document.getElementById('stat-backgrounds').textContent = BACKGROUNDS.length;
+document.getElementById('stat-feats').textContent = FEATS.length;
+document.getElementById('stat-sources').textContent = new Set(BACKGROUNDS.map(function (b) { return b.sourceKey; })).size;
+document.getElementById('stat-triples').textContent = new Set(BACKGROUNDS.map(function (b) { return b.abilities.join('+'); })).size;
+handleRoute({ focusHeading: false, initial: true });
+})();
+</script>
+</body>
+</html>
