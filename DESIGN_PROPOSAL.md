@@ -1,268 +1,126 @@
 # Origin Index — Design Proposal
 
-> A pocket field guide to the 2024 backgrounds & origin feats sheet, wearing Trio + Punch.
+> A pocket field guide to 5e + expanded rules and 5.5e (2024) feats and backgrounds, wearing Trio + Punch.
 
-Status: Design proposal (v0.2 — post-Impeccable revision) · Date: 19 December 2026 · Prototype: `proposal/index.html` · Design system: Trio + Punch v1.3.0 · Impeccable critique (19 Dec 2026): 33/40 Good; all P1/P2 + minor recommendations applied
+Status: Design proposal (v0.3 — updated workbook, 29 Dec 2026) · Live at origins.mistystep.net · Repository: octini/origin-index · Design system: Trio + Punch v1.3.0 · Prior Impeccable critique (33/40, Good) fixes retained.
 
 ## 1. The short version
 
-Origin Index turns the 2024 D&D backgrounds and origin feats spreadsheet into a fast, warm reference for character creation at session zero. Instead of scrolling a grid, a player opens a pocket field guide: every background becomes an index card showing its sourcebook, its three abilities, its origin feat, its two skills, and its tool — searchable, filterable, and comparable in seconds.
+Origin Index turns a four-tab spreadsheet — 5e feats, 5.5e feats, 5.5e backgrounds, and a source key — into a fast, warm reference for D&D character creation. The concept is unchanged from v0.2: a modern pocket field guide / index-card catalogue on cream paper, not a dark fantasy tome. Look up a feat by ruleset, build around a background, or start from the book on your shelf.
 
-The concept is a modern field guide / index-card catalogue on warm cream paper — not a dark fantasy tome. There are three routes in, matching how tables actually talk: start from a **background** you have in mind, work backward from an **origin feat** you want, or start from the **three abilities** you want to boost. All three routes lead to the same 51 rows.
+This revision supersedes v0.2 entirely: the old 51-background / 33-origin-feat workbook has been replaced by the updated sheet (29 Dec 2026) with separate 5e (2014) and 5.5e (2024) feat lists, 73 5.5e backgrounds, and per-feat reference links to D&D Beyond and Wikidot. The site keeps the gains from the earlier Impeccable critique — URL-backed state, deep-linkable dialogs, A–Z defaults with visible sort controls, source labels on every chip, sticky dialog chrome, and a friendly not-found view — rebuilt around the new data.
 
-The site is built on Trio + Punch unchanged: warm paper, plum ink, one coral punch, periwinkle and mint supports, Bricolage Grotesque for display and Inter for body text. Actions speak punch (coral buttons, ink frames, small hard shadows); long-form data speaks quiet (hairline cards, the table, the modal). The three sourcebooks are coded with the design system's fixed data roles — data-1, data-2, data-3 — used only as a card spine and a dot, always with the book's name printed beside it.
+Deliverables: the live site (origins.mistystep.net, built from `proposal/`), preview screenshots in `proposal/preview/`, and this document.
 
-The prototype was run through the Impeccable skill — an independent design review plus a manual detector-equivalent pass against its 60-rule registry — scoring **33/40 (Good)**. Every priority fix and minor polish item was then applied: lookup state is URL-backed with shareable deep links, Feats cards are chips-first with labeled Rules disclosures and inline search, Backgrounds defaults to A–Z with a visible Sort control, source labels travel with every chip and dot, and the dialog and overview received the polish described below.
+## 2. Data audit
 
-Deliverables in this proposal package:
+| Dataset | Rows | Notes |
+|---|---|---|
+| 5e Feats + Expanded Rules | 105 | 13 sources; species + other prerequisites; Fixed 10 / Chosen 35 / blank 60 |
+| 5.5e Feats + Expanded Rules | 212 | 8 feat types; 12 Fixed / 126 Chosen / 74 blank |
+| 5.5e Backgrounds | 73 | Every row has exactly 3 ability flags |
+| Sources/Key | 13 + 9 | 2014 and 2024 source keys with full titles |
 
-- Interactive prototype: `proposal/index.html` (single self-contained page; open it in any browser)
-- Preview screenshots: `proposal/preview/`
-- This document: `DESIGN_PROPOSAL.md`
+Source counts — 5e: PHB 41, XGtE 15, TCoE 15, DSotDQ 9, BPGotG 8, PAitM 7, FToD 3, SCC 2, BR / EEPC / ERftLW / TBOMT / WGtE 1 each. Ability TRUE counts: STR 25, DEX 18, CON 24, INT 19, WIS 21, CHA 20.
 
-## 2. What's in the sheet (data audit)
+Feat types (5.5e): General 91, Origin 35, Epic Boon 31, Dragonmark 27, Fighting Style 13, Dark Gift 9, Planar Pact 4, “Epic Boon, Dragonmark” 2. Ability TRUE counts: STR 75, DEX 77, CON 59, INT 87, WIS 91, CHA 96. All 212 rows carry D&D Beyond and Wikidot URLs (subject to the sanitation below).
 
-The sheet was audited from its CSV export (51 data rows, 11 columns). Verified figures:
+Background sources: FRHF 18, EFotA 17, PHB 16, AU 10, RtHW 4, ABoH 3, DDBD 3, LFL 2. Background origin feats map to 5.5e feats exactly (63 of 73), with three mapping rules: Magic Initiate (Cleric/Druid/Wizard) → **Magic Initiate**; “Survivor or your choice of a Dark Gift” → **Survivor**; “Sharp Eye or your choice of a Dark Gift” → **Sharp Eye**. Three type-choice values remain plain text (“Your choice of a Dark Gift” ×2, “Your choice of a Planar Gift” ×1). 164 of 212 feats are granted by no background.
 
-| Measure | Count |
-| --- | --- |
-| Backgrounds | 51 |
-| Sourcebooks | 3 — Player's Handbook 16 · Heroes of Faerûn 18 · Eberron: Forge of the Artificer 17 |
-| Distinct origin feats | 33 — General 12 (PHB) · Faction & setting 8 (Heroes of Faerûn) · Dragonmarks 13 (Eberron: Forge of the Artificer: Aberrant Dragonmark + 12 marks) |
-| Feats on more than one background | 10 — Skilled 5 · Alert 4 · Lucky 4 · Tough 3 · Healer, Crafter, Magic Initiate (Wizard), Magic Initiate (Druid), Savage Attacker, Mark of Shadow 2 each |
-| Feats spanning multiple books | 9 of the 10 above; Mark of Shadow repeats twice inside Eberron: Forge of the Artificer |
-| Ability triples | 20 of 20 possible triples appear; max 4 backgrounds share one triple (DEX/CON/INT, DEX/WIS/CHA, CON/INT/WIS) |
-| Ability appearances | STR 22 · DEX 26 · CON 25 · INT 27 · WIS 26 · CHA 27 |
-| Skills | 18 distinct (all 18 D&D skills appear) |
-| Tools | 20 distinct entries (specific kits plus generic “one kind of…” choices) |
-| Feat descriptions | 33 of 33 from 5e.tools 2024 entries (31 unique entries; the three Magic Initiate variants share one). Cards lead with count + source-labeled chips; the full verbatim text and link live in a labeled Rules disclosure; the background detail shows the full text inline |
+Sources/Key lists every code with its full title (PHB appears in both eras: “Player's Handbook (2014)” / “(2024)”). All 2014 codes are used; DMLS (Dungeon Masters: Living Spells) is listed with zero entries. Workbook notes explain that campaign-specific feats and feats with a specific prerequisite feat are highlighted in the sheet.
 
-Observations & display normalizations:
+**Display cleanups (sheet untouched; disclosed):**
 
-- Abilities are eligibility triples, not exact bonuses. Per the 2024 rule, a player increases one of the three listed abilities by 2 and another by 1 — or all three by 1. The site shows eligibility and states the rule; it never invents exact values.
-- Default browse order is A–Z by background name (Aberrant Heir → Zhentarim Mercenary); the `No. XX` label remains the sheet row number (Acolyte is No. 01). Sorting is exposed in both Cards and Table views.
-- Generic tool entries (“One kind of gaming set”, “One kind of musical instrument”, …) are intentional sheet content and are preserved as-is.
-- Display normalizations are approved and applied in display only — the raw CSV stays untouched and embedded verbatim in the prototype:
-  - “Investigaiton” → “Investigation” (House Agent's skill list)
-  - “One kind of artisan's Tools” → “One kind of Artisan's Tools” (casing)
-  - “Heroes of Faerun” → “Heroes of Faerûn” (source display name)
-  - Raw “Forge of the Artificer” → display “Eberron: Forge of the Artificer” (official title; the raw CSV cell and its mapping stay as-is, short code FotA unchanged)
-- Magic Initiate (Cleric), (Druid), and (Wizard) are treated as three separate feats, exactly as they appear in the sheet.
-- Terminology: the site uses “origin feats” throughout (confirmed in review).
-- Feat descriptions come from 5e.tools' 2024 entries (sources XPHB / FRHoF / EFA), used verbatim: feat cards lead with the granting count and source-labeled background chips, then a labeled, collapsed `Rules` disclosure holding the full verbatim text (prerequisites shown muted) and a “Read on 5e.tools” link; the background detail shows the full verbatim text inline. Every feat links to its 5e.tools entry, opening in a new tab with an accessible “(opens in a new tab)” note. The three Magic Initiate variants share one 5e.tools entry and URL.
+- Whitespace trimmed/collapsed everywhere (fixes the multi-line Drow High Magic and Lucky descriptions, three leading-space descriptions, the trailing space in “Agent of the Ninth Quill ”).
+- Typo fixes — 5e: artificier→artificer, profociency→proficiency, disavantage→disadvantage, succesful→successful, “try to restrained”→“try to restrain”, “an heavy weapon”→“a heavy weapon”, “enter your reach”→“enters your reach”, supercedes→supersedes, “saving throws against spell”→“against spells”, “inflicting damages”→“inflicting damage”, “read on lips”→“read lips”, and Skulker's prerequisite reworded to “Dexterity must equal 13 or higher”. 5.5e: Irresistable→Irresistible, dispell→dispel, “an cantrip”→“a cantrip”, “succeed a saving throw”→“succeed on a saving throw”, “Natura,”→“Nature,”, Keen Mind's stray trailing punctuation cleaned, final periods added to Ability Score Improvement, Archery, and Fey Pact.
+- Ability corrections where descriptions state a boost but the sheet's flags are blank: Piercer STR/DEX Chosen, Revenant Blade STR/DEX Chosen, Soul of the Storm Giant STR/CON/WIS Chosen, Tavern Brawler STR/CON Chosen, Telepathic INT/WIS/CHA Chosen, Dragon Hide (flags already STR/CON/CHA) mode set to Chosen.
+- URL sanitation (no fabricated URLs): Illusion Adept's D&D Beyond cell held a wikidot URL, so it is blanked and its wikidot URL corrected to `illusion-adept`; Shadow Pact's D&D Beyond cell duplicated its wikidot URL, so it is blanked.
+
+**Flagged for sheet review:** Mythal Touched and Boon of Revelry descriptions disagree with their flags; Potent Dragonmark and Purple Dragon Commandant mention no +1 yet carry Chosen flags; the two Boon of Siberys variants share one wikidot URL; DMLS is unused; the Sources/Key footnote has a grammar slip (“highlighted in this color with have a…”).
 
 ## 3. Who it's for & jobs to be done
 
-For players (and DMs) building or checking a 2024 character, usually at session zero or between sessions:
+- **Find a feat fast** — by name, rules text, prerequisite, sourcebook, type, or ability boost, in either ruleset.
+- **Build around a background** — see its ability boosts, origin feat, skills, and tool, then jump to the feat card.
+- **Work backward from a feat** — see which backgrounds grant it (5.5e), or follow its reference links.
+- **Check a sourcebook** — browse the source key with live counts that link straight into filtered lists.
 
-- **Choosing a background at session zero** — browse or search all 51 backgrounds, filter by book, ability, skill, or tool, and open a card to see everything at a glance.
-- **Working backward from a feat** — find every background that grants a wanted origin feat (e.g. every background that grants Lucky or a Mark of Shadow). Each feat card's Rules disclosure carries the full 5e.tools text.
-- **Starting from a desired ability triple** — pick the three abilities to boost and see every matching background; all 20 triples are covered, so an answer always exists.
-- **Checking and optimising with the table view** — a sortable, side-by-side grid for comparing rows without opening cards one by one.
+Non-goal: a full character builder or rules compendium. Descriptions are the workbook's one-line summaries; authoritative text lives at the linked references.
 
-Non-goal: this is not a full character builder or a rules compendium. It is a lookup and comparison tool for one sheet.
+## 4. Information architecture & URL-backed state
 
-## 4. The idea: a pocket field guide
+| Route | Purpose |
+|---|---|
+| `#/` | Overview |
+| `#/feats` | Feat index (5.5e default; `rules=5e` for 2014) |
+| `#/feats/<rules>/<slug>` | Feat detail dialog (deep link) |
+| `#/backgrounds` | 5.5e background directory |
+| `#/backgrounds/<slug>` | Background detail dialog (deep link) |
+| `#/sources` | Source key with counts |
+| anything else | Not-found view (generic, feat, or background variant) |
 
-Backgrounds are treated as index cards in a catalogue drawer. Signature motifs:
+Query parameters (defaults omitted from URLs):
 
-- A 4px source-colour spine along the top of each card — one colour per sourcebook, always paired with the printed book name and an 8px dot.
-- A six-pip ability strip on every card: STR through CHA, with the background's three abilities filled in ink and the rest quiet.
-- A source badge plus a catalogue number (“No. 01 / 51”) anchoring each card.
-- One coral primary in the hero (“Browse backgrounds”); the search submit is a quiet secondary action.
-- A coral “2024” seal sticker on the hero specimen card — the one playful sticker in an otherwise restrained system.
-- The three ways in as editorial FeatureRows-style hairline rows — text links, no icon tiles, no numbered labels.
-- A quiet “2024 rule” callout marked by a coral dot (no side stripe), next to an annotated anatomy card whose five coral numbered callouts match the numbered legend (“How to read a card”).
-- A subtle dot grid behind the hero specimen stack, masked to fade at the edges.
-- Source labels on everything: full book names in badges and the Feats legend, short codes (PHB · HoF · FotA) on every chip.
+- Feats: `q`, `rules=5e`, `type=<slug>` (origin, general, epic-boon, dragonmark, fighting-style, dark-gift, planar-pact, epic-boon-dragonmark; 5.5e only), `source=<CODE>`, `ability=STR,DEX` (**any** selected), `boost=fixed|chosen|none`, `view=table`, `sort=<key>-<asc|desc>` (keys: name, source, boosts, type; default name-asc omitted).
+- Backgrounds: `q`, `source`, `abilities=STR,DEX` (**every** selected), `view=table`, `sort=name|feat|source` (same omission rule).
 
-The tone is editorial, not kitsch: no dice, no emoji, no parchment texture. Voice traits are plain, direct, quietly warm, and occasionally punchy — sample headlines: “Find your origin.”, “Start where your table starts.”, “Anatomy of an origin.”
+Invalid values fall back to defaults. Filter/sort/view changes use `replaceState`; opening a dialog from a directory pushes a history entry carrying the directory query, so Back/Close returns to the filtered list. Direct deep links close by replacing to the parent directory (a 5e feat deep link returns to the 5e list). Cross-links inside the dialog replace the URL and content while keeping history state; Escape, backdrop click, and both close buttons share one close path. Navigation: Overview · Feats · Backgrounds · Sources in a sticky header on all views.
 
-## 5. Information architecture & routes
+## 5. Screen-by-screen
 
-The prototype is a single HTML file with hash-routed views; production maps each view to a real route:
+**Overview (`#/`).** Hero split on warm paper with a dot-grid backdrop: eyebrow “5e + expanded rules · 5.5e (2024)”, H1 “Find your next feat.”, lede, and a scoped search (ruleset select + input + secondary Search button) with Try links (Alert, Origin feats, Acolyte). Exactly one coral primary in the hero zone (“Browse feats”); “Browse backgrounds” is secondary. The specimen deck shows a real 5.5e Actor card with a 5e Aberrant Dragonmark card peeking behind it — two rulesets at a glance, no heading-level pollution. Stats strip: 317 feats (105 + 212), 73 backgrounds, 22 source keys, 8 feat types. Three FeatureRows-style editorial ways-in (By feat / By background / By sourcebook) with hairline rows and text links — no icon tiles or numbered labels. The anatomy section annotates a real Athlete card with six numbered callouts, and a quiet “Two rulesets” callout (coral dot, no side stripe) explains the split.
 
-| Prototype hash route | Production route | Purpose |
-| --- | --- | --- |
-| `#/` | `/` | Overview — hero, search, stats, three ways-in rows, card anatomy |
-| `#/backgrounds` | `/backgrounds` | Directory — cards/table with search, filters, and sort |
-| `#/backgrounds/<slug>` (dialog) | `/backgrounds/[slug]` | Background recipe card (production page; the dialog stays for quick view from Feats/Abilities) |
-| `#/feats` | `/feats` | Origin feat index — every feat with its granting backgrounds |
-| `#/abilities` | `/abilities` | Ability-triple picker — matches for a chosen triple |
-| anything else | 404 | Not-found recovery view — unknown routes and background slugs |
+**Feats (`#/feats`).** Quiet control panel: search with clear button, visible Sort select (works in both layouts), Cards/Table segmented toggle; ruleset toggle (5e · 105 / 5.5e · 212); sourcebook select and ability-increase select populated from the active ruleset; ability pills (any-selected semantics, with helper text); and — 5.5e only — feat-type pills with counts. Cards lead with ruleset/type/source badges, a title button, the one-line description, six ability pips with a Fixed/Chosen summary (“Fixed +1 CHA”, “Choose +1: INT, WIS, CHA”, “Choose +1: any ability”, or “No ability increase”), prerequisite when present, a clickable “Open card” button, and external D&D Beyond / Wikidot links. The table mirrors this with seven columns per ruleset (5e swaps Type for Species + Other prerequisite), a focusable scroll region with caption, `aria-sort` on the active header only with directional icons, a narrow-screen scroll hint, and a polite sort-status live region outside the scroll area. Empty state clears filters and refocuses search.
 
-**URL-backed state (prototype):** `#/backgrounds?q=&source=&abilities=&view=table&sort=<key>-<asc|desc>` (defaults omitted — A–Z `name-asc` is the implicit default), `#/backgrounds/<slug>` opens the detail dialog (card clicks push history so Back closes it; a direct deep link closes by replacing to the directory; related-background switches replace in place), `#/feats?q=&cat=`, `#/abilities?abilities=`. Unknown routes and slugs render a friendly not-found view with recovery links.
+**Feat dialog (`#/feats/<rules>/<slug>`).** Sticky header (kind eyebrow, source badge, title focused on open, close button), description, Ability boost (large pips + sentence), Prerequisite (or “None.”), Reference links as buttons (blank when the sheet URL was invalid), and — 5.5e only — “Granted by backgrounds” chips with short source codes and full-name accessible labels. Copy summary falls back to a visible selected textarea when the clipboard is unavailable.
 
-Navigation is consistent everywhere: Overview, Backgrounds, Origin feats, Abilities — in a sticky header on all views, with the footer carrying the unofficial fan-content disclaimer and a link to the source spreadsheet.
+**Backgrounds (`#/backgrounds`).** 5.5e only. Search, Sort select (Name / Origin feat / Sourcebook), Layout toggle, sourcebook select, and AND-semantics ability pills. Cards show the source badge, title button, ability pips with the “Boosts …” sentence, the origin feat as a link into the feat dialog when it maps (plain text for type-choice gifts), skill chips, tool, and reference links. Table columns: Background, Ability scores, Origin feat, Skills, Tools, Source, Links — same sort/scroll-hint/live-status patterns. The detail dialog adds Ability scores, Origin feat, Skills, Tool, and Reference links sections with the same sticky chrome and copy fallback.
 
-## 6. Screen-by-screen
+**Sources (`#/sources`).** Both keys rendered as quiet rows: code, full title, and count links that jump into pre-filtered lists (2014 rows carry `rules=5e`; PHB 2014 and PHB 2024 stay distinct). Zero counts are muted text (DMLS). A callout notes that campaign-specific and prerequisite-gated feats are highlighted in the workbook.
 
-### Overview (`#/`)
+**Not found.** One recovery view with three variants — generic page, unknown feat slug, unknown background slug — each with its own title/eyebrow/lede and links back to the indexes. Any other path — including legacy ones — is an unknown route and lands here.
 
-- Hero split: eyebrow “2024 backgrounds & origin feats”, display headline “Find your origin.”, lede, and a search form. Submitting a search (or using the “Try Alert / Stealth / gaming set” examples) resets any directory filters, carries the query into the Backgrounds directory, and navigates there. The search submit is a quiet secondary button with a search icon — “Browse backgrounds” is the hero's only coral primary.
-- Right column: a pinned specimen stack — two decorative back cards (Harper; House Cannith Heir) behind a live, clickable Acolyte specimen card with the coral 2024 seal. Opening it shows the detail dialog. Its title is a paragraph, not a heading, so the page outline stays h1 → section h2s.
-- Stats strip, computed from the data: 51 backgrounds · 33 origin feats · 3 sourcebooks · 20 ability triples.
-- “Three ways in”: three editorial hairline rows (FeatureRows-style) — a muted eyebrow label (By background / By feat / By ability), an h3, muted copy, and a text link with arrow. No cards, icon tiles, or numbered labels.
-- Anatomy section: an annotated Harper card with five coral numbered callouts, a matching numbered legend (“How to read a card”), and a quiet “The 2024 rule” callout (coral dot eyebrow, no side stripe) explaining +2/+1 or +1/+1/+1.
+## 6. How Trio + Punch is applied
 
-### Backgrounds directory (`#/backgrounds`)
+Warm cream paper, plum ink, one coral accent, periwinkle + mint supports; Bricolage Grotesque (display) + Inter (body). Punch voice for actions and entry points (coral primary buttons, 2px ink frames, hard offset shadows, pills) with exactly one coral primary in the hero; quiet hairline surfaces for data regions (control panels, cards, table, modal) via `data-voice="quiet"`. Motion is a whisper (100–150ms token easings), disabled under `prefers-reduced-motion`. Dark mode is token-driven under `.dark` with a System/Light/Dark toggle (`ds-theme` persistence, no-FOUC pre-paint script, synced theme-color meta).
 
-- A quiet control panel: search field with icon and clear button; a visible Sort select (Name A–Z/Z–A, Sourcebook, Origin feat, Skills, Tool) that works in both Cards and Table views; a Cards/Table segmented toggle; source filter pills (All sources, Player's Handbook, Heroes of Faerûn, Eberron: Forge of the Artificer) with colour dots; ability filter chips (STR–CHA, AND logic — “shows backgrounds that include every ability you select”) with check marks when pressed. All of it URL-backed (`?q=&source=&abilities=&view=&sort=`; the A–Z default `name-asc` is omitted).
-- A live results line (“Showing N of 51 backgrounds.”), a plain-language summary of active filters, and a Clear filters button that appears only when filters are active. Clearing filters keeps the current sort and layout.
-- Default order is alphabetical by background name (Aberrant Heir → Zhentarim Mercenary) in both views; the card's `No. XX` remains the sheet row number.
-- Card view: quiet hairline cards (spine, badge + number, title button that stretches over the whole card, pips, feat, skill chips, tool, “Open card” cue). The whole card is clickable; focus rings the card.
-- Table view: a real table with a screen-reader caption, a focusable scroll region for narrow screens, sortable headers (Background, Source, Origin feat, Skills, Tool) with directional arrow icons — the Background header carries `aria-sort="ascending"` by default — `aria-sort` on the active column only, a shared polite sort status that lives outside the table area (so it announces in Cards view too), and a “Scroll sideways” hint on narrow screens (< 61rem).
-- Empty state when nothing matches, with a Clear filters action; clearing returns focus to the search field.
+| Piece | Treatment |
+|---|---|
+| Header / Nav / ThemeToggle | Sticky, mobile disclosure menu, 4 links |
+| Button | Primary / secondary / outline; quiet overrides in panels and dialog |
+| Card | Punch specimen; quiet feat/background cards |
+| Badge | Text-first source badges (code + full title); ruleset/type mini-badges |
+| Input / Select | Icon search with clear button; visible Sort selects in both layouts |
+| FeatureRows | Ways-in editorial rows (hairline, text links) |
+| Table | Caption, focusable region, directional sort arrows, active-only `aria-sort`, polite status, scroll hint |
+| Modal | Native dialog; sticky header and action bar; title focus; copy fallback |
+| EmptyState / NotFound | Dashed quiet state; specialized recovery variants |
+| Footer | Brand, tagline, exact disclaimer, section links, source spreadsheet |
 
-### Background detail (dialog)
+New site molecules: FeatCard, BackgroundCard, AbilityPips, SourceBadge, GrantChip, SourceRow.
 
-- Deep-linkable at `#/backgrounds/<slug>`: card clicks push a history entry (Back closes the dialog and refocuses the opener card); opening a direct deep link and closing replaces to the plain directory; “Also granted by” switches replace the URL in place. Escape, backdrop click, and both close buttons all unwind the same way.
-- A quiet native modal: sticky header (source spine above it; badge + “No. 07 of 51”, h2 title, 44px close button) that stays pinned while the body scrolls. The title receives focus on open — initial load, card click, and related switches alike.
-- Real section headings, no skipped levels: h3 Ability scores (full names, +2/+1 rule note, large pips), h3 Origin feat, h4 Also granted by, h3 Skill proficiencies, h3 Tool proficiency.
-- A quiet feat block (hairline inside the quiet modal) carrying the feat's full 5e.tools description — prerequisites shown muted — followed by a “Read on 5e.tools” link opening in a new tab; plus “Also granted by” cross-links (source-dotted, short-coded, full-name accessible labels) to every other background granting the same feat. Unique feats say so plainly.
-- Skill proficiencies and tool proficiency side by side; a source footer line.
-- A sticky bottom action bar (Copy summary / Close / live status) that never scrolls away. “Copy summary” copies a plain-text recipe (name, source, abilities with the +2/+1 note, feat, skills, tool); if the clipboard is unavailable, a readonly summary textarea appears with the text pre-selected for manual copying. The scroll region contains overscroll.
+**Token notes (unchanged from v0.2, still accurate):** in Trio + Punch v1.3.0 the semantic aliases `--support-1-soft` / `--support-2-soft` are self-referential (guaranteed-invalid), so tints are consumed with solid fallbacks (`var(--support-1-soft, var(--support-1))`); and `--data-1` resolves to the same values as `--accent-strong`, so source identity is **text-first** here — codes and full titles everywhere, never colour alone. Status colours remain reserved and unused.
 
-### Origin feats (`#/feats`)
+## 7. Architecture, accessibility & verification
 
-- A quiet panel: inline search (matches feat names, rules text, category labels, and granting backgrounds; URL-backed via `?q=&cat=`), category pills with live counts (All feats 33 · General 12 · Faction & setting 8 · Dragonmarks 13), and a sourcebook legend (dot + full name + short code for each of the three books).
-- Alphabetical groups with a one-line description each. Feat cards lead with the name and granting count, then one chip per granting background — source dot, name, and visible short code (`· PHB` / `· HoF` / `· FotA`) with a full-name accessible label — opening that background's dialog. A labeled, collapsed native `Rules` disclosure per card holds the full verbatim 5e.tools text (prerequisites muted) and the “Read on 5e.tools ↗” link.
-- The grid does not stretch shorter cards; an empty state covers searches with no matches.
-- A note that the three Magic Initiate variants count as separate feats, as in the sheet (they share one 5e.tools entry).
-- Categories are deliberately **not** colour-coded (see §7): data-1/2/3 encode sourcebooks only.
+Multi-file static site in `proposal/`: `index.html` shell (31 KB), `app.css` (59 KB, tokens + local fonts + site styles), `app.js` (60 KB, classic script, no modules), `data.js` (148 KB, generated `window.FEAT_DATA` from the workbook), and two local WOFF2 fonts (~41 KB + ~48 KB). No build step and no runtime dependencies; everything works from `file://`. Deployed via Cloudflare Pages (build output directory `proposal/`) from the GitHub `main` branch. Outbound links only: per-entry D&D Beyond / Wikidot references and the source spreadsheet, all opening in a new tab with an accessible “(opens in a new tab)” note. No external runtime requests, trackers, or CDN calls.
 
-### Abilities (`#/abilities`)
+Accessibility: skip link, one H1 per view, heading outlines without skips, 44px targets, focus-visible rings everywhere, dialog title focus on open and opener restoration on close, single live regions for counts/sorts/copy, `aria-pressed`/`aria-current` state, colour never alone (source codes + titles), and table semantics with captions. A startup data assertion logs `Origin Index data check passed` (105 / 212 / 73 / 13 + 9) and errors loudly on mismatch.
 
-- Eyebrow “Pick three”, h1 “Abilities”. Six large toggles (STR Strength … CHA Charisma). Pressed abilities fill ink with a check and `aria-pressed`; after three are picked the rest disable until one is deselected — disabled toggles stay fully legible (muted text, no faded opacity). Picks are URL-backed (`?abilities=STR,DEX,CON`).
-- One combined live status announces progress and, at three picks, the verdict in a single sentence (“3 of 3 picked. 2 backgrounds include Strength, Dexterity, Constitution.”); a plain visible line repeats the match count. Clear picks returns focus to the first toggle.
-- Prompt state while fewer than three are picked (“Pick one more ability.”) above the usual background cards. All 20 triples match at least one background.
+Verification: headless deep-link battery across all routes (counts, filters, type slugs, parameterized table sort, dialog deep links for both rulesets, sources singulars, not-found variants) plus interactive browser smoke on the local file — role-based filters driving the URL, card-cue clicks opening dialogs, cross-dialog chip switching updating the tab title, Close/Back restoring the filtered list, and a direct 5e deep link returning to the 5e directory on Escape. Prior-round disclosures stand: true 320/390px widths and forced light/dark captures remain manual checks (this headless Chrome resolves theme from the OS).
 
-### Not found (any unknown route or slug)
+## 8. Files & how to review
 
-- A recovery view in the same quiet style: “Page not found” for unknown paths, “Background not found” for unknown slugs, each with Browse backgrounds / Browse origin feats / Back to overview actions. The primary nav correctly shows no current page here.
+| File | Size | Role |
+|---|---|---|
+| `proposal/index.html` | 31,404 B | Shell: head, header, views, dialog, footer |
+| `proposal/app.css` | 59,117 B | Trio + Punch tokens (verbatim) + site styles |
+| `proposal/app.js` | 60,384 B | Router, renderers, dialog, filters |
+| `proposal/data.js` | 147,517 B | Generated workbook data (`window.FEAT_DATA`) |
+| `proposal/assets/fonts/*.woff2` | 41,344 B + 48,256 B | Bricolage Grotesque + Inter variable fonts |
 
-### Navigation & footer naming
+Previews (11): `hero-1440.png`, `overview-light-1440.png` (full page), `overview-700.png`, `mobile500.png`, `feats-1440.png`, `feats-5e-1440.png`, `feats-table-1440.png`, `backgrounds-1440.png`, `sources-1440.png`, `feat-dialog-1440.png`, `background-dialog-1440.png`. Live at origins.mistystep.net.
 
-- Primary nav (4 links): Overview · Backgrounds · Origin feats · Abilities. The footer reads “Origin feats” and keeps the source-spreadsheet link and the unofficial fan-content disclaimer.
+60-second tour: `#/` search “Alert” → `#/feats?type=origin` (35) → `#/feats?rules=5e` (105, no type pills) → `#/feats?type=origin&source=PHB&ability=CHA` → open the Alert card, follow a “Granted by” chip, Close back to your filtered list → `#/feats/5e/aberrant-dragonmark`, Escape → `#/backgrounds/acolyte`, Back → `#/sources` (find the “1 feat” rows) → `#/does-not-exist` → toggle Dark.
 
-## 7. How Trio + Punch is applied
-
-The prototype consumes the design system's semantic tokens only — no hard-coded colours in custom CSS (the `#fbf8f5`/`#241a2e` theme-color values are the paper primitives, synced by script).
-
-Palette and roles in play:
-
-| Token | Role in Origin Index |
-| --- | --- |
-| `--paper` / `--paper-raised` | Page background; cards, panels, badges |
-| `--ink` | Primary text; punch borders and hard shadows; filled pips and pressed toggles |
-| `--muted` | Secondary text; also the border colour for interactive controls (3:1 non-text contrast in both modes) |
-| `--accent` / `--accent-ink` | Coral primary buttons, seal, numbered callouts |
-| `--accent-strong` | Accent text, focus rings, hover states, eyebrows |
-| `--accent-soft` | Current nav link, theme-toggle selection |
-| `--support-1` (periwinkle) / `--support-2` (mint) | Reserved support fills (soft tints where valid, solid fallback — see token quirk below); currently unused on composed surfaces after the ways-in redesign |
-| `--data-1` / `--data-2` / `--data-3` | Sourcebooks only: card spines and dots (see key below) |
-| `--border` | Decorative hairlines: card edges, dividers, table chrome |
-
-Status colours are reserved for meaning and deliberately unused — nothing here is an error, warning, or success state.
-
-**Source colour key** (fixed order, never cycled or invented; official titles):
-
-- Player's Handbook → `--data-1` (berry)
-- Heroes of Faerûn → `--data-2` (periwinkle)
-- Eberron: Forge of the Artificer → `--data-3` (mint) — short code FotA; the sheet's raw cell reads “Forge of the Artificer” and is mapped to this display title
-
-Colour appears only as a 4px card spine and an 8–10px dot; the book's name always prints beside it, so colour never carries meaning alone. Feat categories are intentionally not colour-coded, so data-1/2/3 keep a single meaning across the whole site: sourcebook.
-
-**Token quirk (worth an upstream fix):** in Trio + Punch v1.3.0's `dist/tokens.css`, the semantic aliases `--support-1-soft` and `--support-2-soft` are self-referential (`var(--support-1-soft)`), which makes them guaranteed-invalid at computed-value time. The prototype consumes them defensively as `var(--support-1-soft, var(--support-1))` and `var(--support-2-soft, var(--support-2))`, falling back to the solid supports. Recommendation: fix the alias in `tokens/tokens.json` upstream so soft tints resolve as intended.
-
-**Token overlap (`--data-1` = `--accent-strong`):** in Trio + Punch v1.3.0, `--data-1` resolves to `--accent-700` (light) / `--accent-200` (dark) — the same values as `--accent-strong`. Player's Handbook's source colour therefore doubles as the interactive accent colour (links, eyebrows, hover/focus text). The prototype mitigates this by always pairing source colour with text: full book names in badges/legend, short codes (PHB · HoF · FotA) on every chip, and full-name accessible labels. Production should either give the source series distinct tokens in `tokens/tokens.json` or keep source badges on neutral dots with text labels. No tokens were edited in the prototype.
-
-**Typography:** Bricolage Grotesque Variable for display, H1–H3, and stat numbers; Inter Variable for body and UI. Type roles and measures come from tokens (55ch lede, 65ch prose); a few site-specific display sizes (stat numerals, card titles, pips) are layered on top.
-
-**Punch vs quiet voice:** Punch (2px ink borders, 3px hard offset shadow, pill buttons, 12px radius) is used for actions and entry points — primary/secondary buttons, the hero specimen, numbered callouts. Quiet (hairline borders, 8px radius, no shadow) is used wherever data is read for long — directory cards, the table, filter surfaces, badges, and the modal — expressed with the system's `data-voice="quiet"` override pattern. Motion is a whisper: 100ms micro transitions and 150ms lift/press on the token easings, fully disabled under `prefers-reduced-motion`.
-
-**Dark mode:** everything styles from semantic tokens, so `.dark` flips the whole site with no per-component overrides. The ThemeToggle (System / Light / Dark) persists to `ds-theme`, a pre-paint script prevents flash on load, media-query and cross-tab `storage` changes are honoured, and a single `theme-color` meta is kept in sync so browser chrome follows the chosen mode.
-
-**Components from the system, and how they're used:**
-
-| System component | Used as |
-| --- | --- |
-| Header + Nav + ThemeToggle | Sticky site header, four-link hash-route nav (Overview / Backgrounds / Origin feats / Abilities) with `aria-current`, mobile menu disclosure (Menu/Close, Escape/outside-click/focusout close, no-JS fallback), segmented theme group |
-| Button | Primary (coral), secondary (raised), outline; sm/md/lg sizes; quiet overrides inside data surfaces; exactly one coral primary in the hero |
-| Card | Punch card only for the hero specimen; quiet hairline cards for the directory and feats; the dialog feat block is quiet inside the quiet modal |
-| Badge | Quiet source badges (dot + printed full book name; wraps safely for the long official Eberron title) |
-| Input field + Select | Search fields with labelled controls, icon adornment, clear button, muted interactive borders; the Backgrounds Sort select restores its native arrow on the same control styling |
-| FeatureRows-style rows | The overview's three ways in: hairline editorial rows (eyebrow label, h3, muted copy, text link with arrow) — no card tiles |
-| Table patterns | Caption, focusable scroll region, sortable headers with directional arrows and `aria-sort` on the active column only, a shared polite sort status outside the table area, a narrow-screen scroll hint, and a visible Sort select shared with Cards view |
-| Modal | Native `<dialog>`: labelled by the background title, sticky header and action bar, real h3/h4 section headings, title focus on open, backdrop click and Escape close, copy fallback textarea |
-| EmptyState + not-found | No-results state in the directory and feats search; prompt state in the ability picker; recovery view for unknown routes/slugs |
-| Footer | Brand row, proposal note, unofficial fan-content disclaimer, section links, source-spreadsheet link |
-| External links | “Read on 5e.tools” feat links and the footer spreadsheet link open in a new tab (`target="_blank" rel="noopener"`) with an external-link icon and a screen-reader “(opens in a new tab)” note |
-| Type roles & layout primitives | Display/H1–H3/body/caption/eyebrow utilities, container/section/stack/grid helpers, measures |
-| Icons | Phosphor Regular-style inline SVG sprite (menu, close, search, arrows, check, copy, tray, external, chevron) |
-
-**New site molecules** (to become Astro components in production): `OriginCard` (spine, badge, pips, stretched title button), `AbilityPips`, `SourceBadge`, `FeatCard` (excerpt, count, background chips, 5e.tools link), `AbilityPicker` (three-pick constraint), and `AnatomyCallouts` (numbered markers pinned to card rows).
-
-## 8. Accessibility, performance & verification notes
-
-Accessibility is structural, not cosmetic: semantic landmarks, a skip link as the first focusable element, exactly one `<h1>` per view (plus a screen-reader-only “Background results” `<h2>` so card `<h3>`s never skip a level), labelled inputs, and decorative SVGs hidden from assistive tech. Focus is managed deliberately — to the view heading on route changes, into the dialog on open, to the new title when switching via “Also granted by”, back to the search field after clearing filters, and to the first toggle after clearing picks. State is never colour-alone: `aria-pressed` toggles with check icons and ink fills, `aria-current` navigation, filled-vs-outline pips with text labels, directional sort arrows (not just tint). Live regions (polite) announce result counts, filter summaries are plain text, sort order, ability matches, and copy success. All controls meet 44px targets; interactive borders use `--muted` for at least 3:1 non-text contrast; `prefers-reduced-motion` zeroes the motion tokens. The dialog is a native `<dialog>` (Escape, inert background, focus containment) with a dark-invariant scrim. External links announce their new-tab behaviour to screen readers.
-
-Performance & privacy: one HTML file (~195 KB including the embedded feat-info JSON) and two local WOFF2 fonts (~41 KB + 48 KB); no external runtime requests, no CDN, no trackers. Outbound links are user-clicked only: the source spreadsheet in the footer and the per-feat 5e.tools links. It works from `file://` with no build step.
-
-Verification performed on the prototype: clean headless-Chrome renders on every view and on a deep-link battery (plain load; `#/backgrounds` default A–Z with `aria-sort="ascending"` on the Background header; the fully-parameterized table link resolving to its single matching row with descending feat sort; `#/feats` and `#/feats?q=magic&cat=general` (5 cards) and `?cat=dragonmark&q=mark` (13); dialog deep links for a unique-feat and a shared-feat background with full headings, sticky bars, fallback textarea, description and link; `#/abilities?abilities=STR,DEX,CON` with the combined live status; `#/bogus` not-found); an in-page data assertion (51 rows; 16/18/17 sources; 33 feats; ability counts 22/26/25/27/26/27; 20 triples, max 4 per triple; 10 multi-background feats) that logs a console error if the sheet ever disagrees; all 33 feats resolve to a 5e.tools entry and link (31 unique entries; Magic Initiate variants share one); horizontal-overflow measurements passing at 768px and at the tooling's 500px floor (the implicit-grid-track overflow found in review was fixed with `minmax(0,1fr)` tracks throughout, and later layout changes added no new overflow vectors); every preview screenshot re-captured and eyeballed (single hero primary, FeatureRows ways-in rows, quiet callout, Sort select and A–Z grid, chips-first feat cards with collapsed Rules disclosures and fitted Eberron labels, Abilities h1). Disclosed limits: this headless Chrome clamps layout to a 500px minimum, so true 320/390px widths and a true light-theme full-page capture (headless here follows the dark system appearance, hence the dark overview) still deserve a human browser pass; interactive paths (filter reset, sort arrows/select, dialog focus switching and history Back/Escape, copy) are code-reviewed rather than click-exercised, as no click automation is available in this environment.
-
-**Impeccable critique follow-ups (19 Dec 2026).** The prototype was scored with the Impeccable skill: an independent dual-agent design review plus browser/detector evidence. The detector CLI itself is blocked in this environment (`G3-SHELL-DENY-INTERPRETER`), so the detector pass was performed as a manual equivalent — every rule in the bundled 60-rule registry checked against the file, with headless-Chrome renders as browser evidence. Score: **33/40 (Good)**. All P1/P2 findings and minor polish were applied: chips-first Feats cards with labeled Rules disclosures and inline search; URL-backed state, deep links, and a not-found view; source labels on every chip and dot; A–Z default with visible Sort and scroll hint; dialog title focus, sticky header/actions, real section headings, and copy fallback; single hero primary, FeatureRows ways-in rows, quiet callout, stray-h2 removal; 4-link nav naming, single combined ability live status, legible disabled toggles. (The mechanical detector hits that remain — cream paper, Inter, eyebrows, punch shadows — are the committed Trio + Punch world, explicitly overridden by the brief.)
-
-## 9. Production implementation path
-
-1. Copy Trio + Punch `starter/` into the site repo; keep tokens unchanged — except the upstream `--support-*-soft` alias fix noted in §7 (and the `--data-1`/`--accent-strong` overlap decision from the token-overlap note).
-2. Add the routes from §5, including `src/pages/backgrounds/[slug].astro` and a data module, with the prototype's URL semantics: query params for backgrounds (`q`, `source`, `abilities`, `view`, `sort`) and feats (`q`, `cat`) and ability picks (`abilities`) with defaults omitted (A–Z `name-asc` implicit), shareable slug deep links, dialog history semantics (push on open, replace on related-switch, Back/Escape unwind), and a not-found/404 recovery route. Publish the sheet as static JSON (`src/data/backgrounds.json`) generated from the CSV with the approved display normalizations from §2; build feat categories and counts at build time.
-3. Convert the new molecules to Astro components — `OriginCard`, `AbilityPips`, `SourceBadge`, `FeatCard` (count + source-labeled chips + Rules disclosure), `AbilityPicker`, `AnatomyCallouts` — composed with the existing Button/Card/Badge/Input+Select/Table/Modal/EmptyState/ThemeToggle/Header/Footer/PageHeader components. Keep the A–Z default sort and visible Sort select (Cards and Table), the sticky dialog header/actions with real headings, title focus, and copy fallback (production backgrounds/[slug] pages, with the dialog retained as a quick-view overlay). Keep the prototype's copy as written.
-4. Embed the 31 unique 5e.tools entries as JSON (verbatim descriptions + URLs); feat cards carry the full text inside their Rules disclosure and background pages render it inline — production can derive this from a `feats.json` or a maintained static map keyed the same way (exact name, else the Magic Initiate family base name).
-5. Run the repo gates: `npm run tokens:build`, `npm run smoke`, `npm run audit`, `npm run build`, `node scripts/contrast.mjs`.
-
-Compact JSON models (one background, one feat-info record):
-
-```json
-{
-  "index": 1,
-  "slug": "acolyte",
-  "name": "Acolyte",
-  "sourceKey": "phb",
-  "sourceLabel": "Player's Handbook",
-  "abilities": ["INT", "WIS", "CHA"],
-  "feat": "Magic Initiate (Cleric)",
-  "skills": ["Insight", "Religion"],
-  "tool": "Calligrapher's Supplies"
-}
-```
-
-```json
-{
-  "name": "Alert",
-  "category": "general",
-  "description": "You gain the following benefits. ...",
-  "url": "https://5e.tools/feats.html#alert_xphb"
-}
-```
-
-## 10. Decisions from review
-
-1. Name: “Origin Index” confirmed.
-2. Terminology: “origin feats” throughout.
-3. Feat content: full verbatim 5e.tools text + link inside a labeled Rules disclosure on each feat card; full text also inline in the background detail.
-4. Data fixes: the three display normalizations are approved; the source sheet stays untouched.
-5. Source titles: official titles — Player's Handbook, Heroes of Faerûn, Eberron: Forge of the Artificer.
-6. Extras: none for now.
-7. Attribution: no personal name anywhere in the site or docs; the unofficial fan-content disclaimer stays as worded.
-
-## 11. Files & how to review
-
-- `proposal/index.html` — the interactive prototype (179,305 bytes): embedded verbatim CSV plus embedded 5e.tools feat info, local fonts, URL-backed hash-routed views with deep links, no build step (open it in any browser; it works from `file://`).
-- `proposal/assets/fonts/*.woff2` — Bricolage Grotesque Variable and Inter Variable (Fontsource variable 5.3.0), loaded locally.
-- `proposal/preview/*.png` — screenshots: `hero-1440.png`, `overview-dark-1440.png`, `overview-700.png`, `mobile500.png`, `backgrounds-1440.png`, `feats-1440.png`, `abilities-1440.png`.
-- `DESIGN_PROPOSAL.md` — this document (v0.2).
-
-Suggested 60-second tour: on Home, search “Alert” → land in Backgrounds with filters reset → try the Sort select (A–Z default) and a source pill → open the deep link `#/backgrounds?view=table&sort=feat-desc`, then `#/backgrounds/acolyte` and close it with Back/Escape → Copy summary → on Feats, search “magic”, expand a Rules disclosure and follow “Read on 5e.tools” → Abilities at `#/abilities?abilities=STR,DEX,CON` → `#/does-not-exist` for recovery → toggle Dark and try the mobile menu.
-
-Provenance: Google Sheet CSV export retrieved 19 Dec 2026 (sha256 a87e333c16574485a4f285317cdc7ccf027e746c90d08cf82879101798154e7e); Trio + Punch v1.3.0 at commit 2cece340b4da3e94d5398a3e31ae2cb467151d5f; fonts Fontsource variable 5.3.0. 5e.tools 2024 feat descriptions (XPHB, FRHoF, EFA) retrieved 19 Dec 2026; links follow 5e.tools' hash format `feats.html#<name>_<source>`. Impeccable critique run 19 Dec 2026 (33/40 Good; dual-agent review + manual detector-equivalent pass over the 60-rule registry, detector CLI blocked in this environment).
+Provenance: workbook “Feats and Backgrounds - 5e + Expanded Rules // 5.5e + Expanded Rules” retrieved 29 Dec 2026 (CSV/XLSX exports; hyperlinks extracted from the XLSX relationship parts); Trio + Punch v1.3.0; Fontsource variable fonts 5.3.0; Impeccable critique 33/40 (Good) with all priority fixes preserved.
