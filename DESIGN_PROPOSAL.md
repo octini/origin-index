@@ -2,7 +2,7 @@
 
 > A pocket field guide to 5e + expanded rules and 5.5e (2024) feats and backgrounds, wearing Trio + Punch.
 
-Status: Design proposal (v0.4 — design-system colour sync, 30 Dec 2026) · Live at origins.mistystep.net · Repository: octini/origin-index · Design system: Trio + Punch (colour balance / soft-first support guidance, post-v1.4 main 2cd5191) · Prior Impeccable critique (33/40, Good) fixes retained.
+Status: Design proposal (v0.4 — design-system colour sync, 30 Dec 2026) · Live at origins.resonium.net · Repository: octini/origin-index · Design system: Trio + Punch (colour balance / soft-first support guidance, post-v1.4 main 2cd5191) · Prior Impeccable critique (33/40, Good) fixes retained.
 
 ## 1. The short version
 
@@ -12,7 +12,7 @@ This revision supersedes v0.2 entirely: the old 51-background / 33-origin-feat w
 
 v0.4 syncs the site with Trio + Punch's updated colour guidance (Option D colour balance): the periwinkle and mint supports now carry ambient and secondary colour through soft tints, while coral stays scarce for signals — primary actions, links, focus rings, active/selected states, and emphasis (roughly 10% of a view). The inlined token block is refreshed to the design system's current generated `dist/tokens.css`, in which the support-soft aliases now resolve correctly. No content, data, IA, or layout changes.
 
-Deliverables: the live site (origins.mistystep.net, built from `proposal/`), preview screenshots in `proposal/preview/`, and this document.
+Deliverables: the live site (origins.resonium.net, built from `proposal/`), preview screenshots in `proposal/preview/`, and this document.
 
 ## 2. Data audit
 
@@ -125,7 +125,7 @@ Verification: headless deep-link battery across all routes (counts, filters, typ
 | `proposal/data.js` | 147,517 B | Generated workbook data (`window.FEAT_DATA`) |
 | `proposal/assets/fonts/*.woff2` | 41,344 B + 48,256 B | Bricolage Grotesque + Inter variable fonts |
 
-Previews (11): `hero-1440.png`, `overview-light-1440.png` (full page), `overview-700.png`, `mobile500.png`, `feats-1440.png`, `feats-5e-1440.png`, `feats-table-1440.png`, `backgrounds-1440.png`, `sources-1440.png`, `feat-dialog-1440.png`, `background-dialog-1440.png`. Live at origins.mistystep.net.
+Previews (11): `hero-1440.png`, `overview-light-1440.png` (full page), `overview-700.png`, `mobile500.png`, `feats-1440.png`, `feats-5e-1440.png`, `feats-table-1440.png`, `backgrounds-1440.png`, `sources-1440.png`, `feat-dialog-1440.png`, `background-dialog-1440.png`. Live at origins.resonium.net.
 
 60-second tour: `#/` search “Alert” → `#/feats?type=origin` (35) → `#/feats?rules=5e` (105, no type pills) → `#/feats?type=origin&source=PHB&ability=CHA` → open the Alert card, follow a “Granted by” chip, Close back to your filtered list → `#/feats/5e/aberrant-dragonmark`, Escape → `#/backgrounds/acolyte`, Back → `#/sources` (find the “1 feat” rows) → `#/does-not-exist` → toggle Dark.
 
