@@ -17,10 +17,10 @@
   --accent-600: #9c1743; /** Deep berry. Text-safe on light paper and on accent-soft. */
   --accent-700: #7a0e35; /** Darkest berry. Light-mode accent-strong: hover fill (cream text on top) and text on paper or soft. */
   --accent-800: #57233a; /** Deep plum-rose. Dark-mode accent-soft background. */
-  --data-deep-periwinkle: #3f57b8; /** Deep periwinkle. Light-mode data-2 value; categorical series 2 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
-  --data-light-periwinkle: #a9bbff; /** Light periwinkle. Dark-mode data-2 value; categorical series 2 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
-  --data-deep-mint: #0e6a55; /** Deep mint. Light-mode data-3 value; categorical series 3 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
-  --data-light-mint: #7fe6cb; /** Light mint. Dark-mode data-3 value; categorical series 3 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
+  --data-deep-periwinkle: #3f57b8; /** Deep periwinkle. Light-mode data-2 value; categorical series 1 (lead series) at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
+  --data-light-periwinkle: #a9bbff; /** Light periwinkle. Dark-mode data-2 value; categorical series 1 (lead series) at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
+  --data-deep-mint: #0e6a55; /** Deep mint. Light-mode data-3 value; categorical series 2 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
+  --data-light-mint: #7fe6cb; /** Light mint. Dark-mode data-3 value; categorical series 2 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
   --border-hairline: 1px; /** Quiet borders, fields, overlays, table chrome. */
   --border-punch: 2px; /** Default voice borders (Button, Card, Badge). */
   --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; /** Body text and UI. Fontsource registers the variable family as Inter Variable. */
@@ -45,17 +45,17 @@
   --radius-slab: 16px; /** Large panels and feature slabs. */
   --radius-sm: 4px; /** Small controls, chips, focus details. */
   --shadow-soft: 0px 8px 24px -8px #1c140ccc; /** Lifted quiet surfaces, modal panels, popovers. */
-  --support-1-soft: #dde5fd; /** Periwinkle tint. Plum text on top passes AA both modes. */
-  --support-1-solid: #7894ed; /** Periwinkle fill. Plum text on top passes AA both modes. */
-  --support-2-soft: #d3f5e8; /** Mint tint. Plum text on top passes AA both modes. */
-  --support-2-solid: #66dfbf; /** Mint fill. Plum text on top passes AA both modes. */
+  --support-1-tint: #dde5fd; /** Periwinkle tint. Default support surface for bands, panels, tags, pips, markers and table headers. Plum text on top passes AA both modes. */
+  --support-1-fill: #7894ed; /** Periwinkle fill. Small accent marks only (seals, dots, compact icon chips); use tint for surfaces. Plum text on top passes AA both modes. */
+  --support-2-tint: #d3f5e8; /** Mint tint. Default support surface for bands, panels, tags, pips, markers and table headers. Plum text on top passes AA both modes. */
+  --support-2-fill: #66dfbf; /** Mint fill. Small accent marks only (seals, dots, compact icon chips); use tint for surfaces. Plum text on top passes AA both modes. */
   --status-error-soft-light: #fbe4e0; /** Light-mode error tint. status-error-strong text on top passes AA. */
   --status-error-strong-light: #9f2a24; /** Light-mode error text/border. Passes AA on paper, paper-raised, and status-error-soft. */
   --status-error-fill-light: #c0392b; /** Light-mode solid error fill. Reserved for the final confirmation step; paper text on top passes AA. */
   --status-warning-soft-light: #fbf0d2; /** Light-mode warning tint. status-warning-strong text on top passes AA. */
-  --status-warning-strong-light: #7a5200; /** Light-mode warning text/border; warning is never used for errors. */
+  --status-warning-strong-light: #7a5200; /** Light-mode warning text/border. Passes AA on paper, paper-raised, and status-warning-soft. */
   --status-error-soft-dark: #4b2524; /** Dark-mode error tint. status-error-strong text on top passes AA. */
-  --status-error-strong-dark: #ffb4a8; /** Dark-mode error text/border. Passes AA on paper, paper-raised, and status-error-strong. */
+  --status-error-strong-dark: #ffb4a8; /** Dark-mode error text/border. Passes AA on paper, paper-raised, and status-error-soft. */
   --status-error-fill-dark: #ff8a7a; /** Dark-mode solid error fill. Reserved for the final confirmation step; paper text on top passes AA. */
   --status-warning-soft-dark: #46351a; /** Dark-mode warning tint. status-warning-strong text on top passes AA. */
   --status-warning-strong-dark: #f2c96d; /** Dark-mode warning text/border. Passes AA on paper, paper-raised, and status-warning-soft. */
@@ -102,9 +102,9 @@
   --layout-gutter: clamp(1rem, 3vw, 2rem);
   --layout-section: clamp(2.5rem, 6vw, 4rem);
   --layout-section-compact: clamp(1.5rem, 3vw, 2.5rem);
-  --data-1: var(--accent-700); /** Categorical series 1 (berry) for charts. Use in fixed order with data-2 and data-3, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 10.22:1 and paper-raised 10.82:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
-  --data-2: var(--data-deep-periwinkle); /** Categorical series 2 (deep periwinkle) for charts. Use in fixed order with data-1 and data-3, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 6.08:1 and paper-raised 6.43:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
-  --data-3: var(--data-deep-mint); /** Categorical series 3 (deep mint) for charts. Use in fixed order with data-1 and data-2, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 6.18:1 and paper-raised 6.54:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-1: var(--accent-700); /** Categorical series 3 (berry; optional third, quiet) for charts. Use in cool-first order data-2 → data-3 → data-1, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 10.22:1 and paper-raised 10.82:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-2: var(--data-deep-periwinkle); /** Categorical series 1 (deep periwinkle; lead series) for charts. Use in cool-first order data-2 → data-3 → data-1, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 6.08:1 and paper-raised 6.43:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-3: var(--data-deep-mint); /** Categorical series 2 (deep mint) for charts. Use in cool-first order data-2 → data-3 → data-1, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 6.18:1 and paper-raised 6.54:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
   --data-neutral: var(--ink-500); /** Neutral series for Other, totals, and unclassified values in charts. On paper 5.91:1 and paper-raised 6.25:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
   --data-seq-1: var(--accent-500); /** Sequential coral step 1 (low) for ordered values. Light mode: higher values are darker. On paper 5.94:1 and paper-raised 6.29:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
   --data-seq-2: var(--accent-600); /** Sequential coral step 2 for ordered values. Light mode: higher values are darker. On paper 7.58:1 and paper-raised 8.02:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
@@ -121,17 +121,17 @@
   --muted: var(--ink-500); /** Secondary text. */
   --paper: var(--paper-50); /** Page background. */
   --paper-raised: var(--paper-100); /** Raised surfaces (cards, slabs). */
-  --support-1: var(--support-1-solid); /** Periwinkle fill. Pair with accent-ink text. */
-  --support-1-soft: var(--support-1-soft); /** Periwinkle tint. Pair with accent-ink text. */
-  --support-2: var(--support-2-solid); /** Mint fill. Pair with accent-ink text. */
-  --support-2-soft: var(--support-2-soft); /** Mint tint. Pair with accent-ink text. */
+  --support-1: var(--support-1-fill); /** Periwinkle fill. Small accent marks only (seals, dots, compact icon chips) — not bands, panels, tags, pips, markers or table headers; use support-1-soft. Pair with accent-ink text. */
+  --support-1-soft: var(--support-1-tint); /** Periwinkle tint. Default support surface for bands, panels, tags, pips, markers and table headers. Pair with accent-ink text. */
+  --support-2: var(--support-2-fill); /** Mint fill. Small accent marks only (seals, dots, compact icon chips) — not bands, panels, tags, pips, markers or table headers; use support-2-soft. Pair with accent-ink text. */
+  --support-2-soft: var(--support-2-tint); /** Mint tint. Default support surface for bands, panels, tags, pips, markers and table headers. Pair with accent-ink text. */
   --status-error-soft: var(--status-error-soft-light); /** Light-mode error tint background; pair with status-error-strong text/title. */
   --status-error-strong: var(--status-error-strong-light); /** Light-mode error text/border (fields, summaries, danger outline, menu danger). */
   --status-error: var(--status-error-fill-light); /** Light-mode solid error fill; final confirmation steps only, paper text on top. */
   --status-warning-soft: var(--status-warning-soft-light); /** Light-mode warning tint background; pair with status-warning-strong text. */
   --status-warning-strong: var(--status-warning-strong-light); /** Light-mode warning text/border; warning is never used for errors. */
-  --status-success-soft: var(--support-2-soft); /** Success tint aliasing primitive support-2-soft (mint). Pair with accent-ink text + icon + status word. */
-  --status-info-soft: var(--support-1-soft); /** Info tint aliasing primitive support-1-soft (periwinkle). Pair with accent-ink text + icon + status word. */
+  --status-success-soft: var(--support-2-tint); /** Success tint aliasing primitive support-2-tint (mint). Pair with accent-ink text + icon + status word. */
+  --status-info-soft: var(--support-1-tint); /** Info tint aliasing primitive support-1-tint (periwinkle). Pair with accent-ink text + icon + status word. */
 }
 
 /**
@@ -140,9 +140,9 @@
 
 .dark {
   --line: #4a3a56; /** Quiet border on dark plum paper. */
-  --data-1: var(--accent-200); /** Categorical series 1 (berry) for charts. Use in fixed order with data-2 and data-3, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 9.92:1 and paper-raised 8.55:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
-  --data-2: var(--data-light-periwinkle); /** Categorical series 2 (light periwinkle) for charts. Use in fixed order with data-1 and data-3, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 8.90:1 and paper-raised 7.67:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
-  --data-3: var(--data-light-mint); /** Categorical series 3 (light mint) for charts. Use in fixed order with data-1 and data-2, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 11.16:1 and paper-raised 9.62:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-1: var(--accent-200); /** Categorical series 3 (berry; optional third, quiet) for charts. Use in cool-first order data-2 → data-3 → data-1, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 9.92:1 and paper-raised 8.55:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-2: var(--data-light-periwinkle); /** Categorical series 1 (light periwinkle; lead series) for charts. Use in cool-first order data-2 → data-3 → data-1, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 8.90:1 and paper-raised 7.67:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-3: var(--data-light-mint); /** Categorical series 2 (light mint) for charts. Use in cool-first order data-2 → data-3 → data-1, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 11.16:1 and paper-raised 9.62:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
   --data-neutral: var(--ink-300); /** Neutral series for Other, totals, and unclassified values in charts. On paper 8.45:1 and paper-raised 7.28:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
   --data-seq-1: var(--accent-400); /** Sequential coral step 1 (low) for ordered values. Dark mode: higher values are lighter. On paper 5.32:1 and paper-raised 4.59:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
   --data-seq-2: var(--accent-300); /** Sequential coral step 2 for ordered values. Dark mode: higher values are lighter. On paper 6.31:1 and paper-raised 5.44:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
@@ -157,17 +157,17 @@
   --muted: var(--ink-300); /** Secondary text. */
   --paper: var(--paper-900); /** Page background. */
   --paper-raised: var(--paper-800); /** Raised surfaces (cards, slabs). */
-  --support-1: var(--support-1-solid); /** Periwinkle fill. Pair with accent-ink text. */
-  --support-1-soft: var(--support-1-soft); /** Periwinkle tint. Pair with accent-ink text. */
-  --support-2: var(--support-2-solid); /** Mint fill. Pair with accent-ink text. */
-  --support-2-soft: var(--support-2-soft); /** Mint tint. Pair with accent-ink text. */
+  --support-1: var(--support-1-fill); /** Periwinkle fill. Small accent marks only (seals, dots, compact icon chips) — not bands, panels, tags, pips, markers or table headers; use support-1-soft. Pair with accent-ink text. */
+  --support-1-soft: var(--support-1-tint); /** Periwinkle tint. Default support surface for bands, panels, tags, pips, markers and table headers. Pair with accent-ink text. */
+  --support-2: var(--support-2-fill); /** Mint fill. Small accent marks only (seals, dots, compact icon chips) — not bands, panels, tags, pips, markers or table headers; use support-2-soft. Pair with accent-ink text. */
+  --support-2-soft: var(--support-2-tint); /** Mint tint. Default support surface for bands, panels, tags, pips, markers and table headers. Pair with accent-ink text. */
   --status-error-soft: var(--status-error-soft-dark); /** Dark-mode error tint background; pair with status-error-strong text/title. */
   --status-error-strong: var(--status-error-strong-dark); /** Dark-mode error text/border (fields, summaries, danger outline, menu danger). */
   --status-error: var(--status-error-fill-dark); /** Dark-mode solid error fill; final confirmation steps only, paper text on top. */
   --status-warning-soft: var(--status-warning-soft-dark); /** Dark-mode warning tint background; pair with status-warning-strong text. */
   --status-warning-strong: var(--status-warning-strong-dark); /** Dark-mode warning text/border; warning is never used for errors. */
-  --status-success-soft: var(--support-2-soft); /** Success tint aliasing primitive support-2-soft (mint). Pair with accent-ink text + icon + status word. */
-  --status-info-soft: var(--support-1-soft); /** Info tint aliasing primitive support-1-soft (periwinkle). Pair with accent-ink text + icon + status word. */
+  --status-success-soft: var(--support-2-tint); /** Success tint aliasing primitive support-2-tint (mint). Pair with accent-ink text + icon + status word. */
+  --status-info-soft: var(--support-1-tint); /** Info tint aliasing primitive support-1-tint (periwinkle). Pair with accent-ink text + icon + status word. */
 }
 
 /* ============ Fonts (local) ============ */
@@ -350,16 +350,17 @@ select.ds-field__control { -webkit-appearance: menulist; appearance: auto; paddi
 @media (max-width: 55.999rem) { .specimen-back { display: none; } }
 .specimen-card { position: relative; transform: rotate(-1.5deg); width: min(22rem, 100%); box-shadow: 5px 5px 0 var(--ink); }
 .specimen-card:hover { transform: rotate(-1.5deg) translateY(-1px); }
-.specimen-seal { position: absolute; top: -1.25rem; right: -0.75rem; width: 3rem; height: 3rem; border-radius: 50%; background: var(--accent); border: 2px solid var(--ink); color: var(--accent-ink); display: grid; place-items: center; font-size: var(--type-caption-size); font-weight: 700; letter-spacing: 0.04em; transform: rotate(8deg); z-index: 2; }
+.specimen-seal { position: absolute; top: -1.25rem; right: -0.75rem; width: 3rem; height: 3rem; border-radius: 50%; background: var(--support-2); border: 2px solid var(--ink); color: var(--accent-ink); display: grid; place-items: center; font-size: var(--type-caption-size); font-weight: 700; letter-spacing: 0.04em; transform: rotate(8deg); z-index: 2; }
 .specimen-title { font-family: var(--font-display); font-size: var(--type-h2-size); font-weight: 700; line-height: var(--type-h2-leading); letter-spacing: var(--type-h2-tracking); margin: 0; }
 
 /* ============ Stats / ways / anatomy ============ */
-.stats-strip { border-top: 1px solid var(--border); padding-block: 1.75rem; }
+.stats-strip { border-top: 0; padding-block: 0; }
 .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--layout-gutter); }
 @media (min-width: 56rem) { .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stats-grid > div { background: var(--support-1-soft); color: var(--accent-ink); padding: 1rem; border-radius: var(--radius-card); }
 .stat__value { font-family: var(--font-display); font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .stat__label { font-size: var(--type-body-sm-size); font-weight: 600; margin-top: 0.25rem; }
-.stat__note { font-size: var(--type-caption-size); line-height: var(--type-caption-leading); color: var(--muted); margin-top: 0.125rem; }
+.stat__note { font-size: var(--type-caption-size); line-height: var(--type-caption-leading); color: var(--accent-ink); margin-top: 0.125rem; }
 .ways-header { display: grid; gap: 0.5rem; }
 .ways-intro { display: grid; gap: 0.5rem; }
 .ways-intro h2, .ways-intro p, .ways-row h3, .ways-row p { margin: 0; }
@@ -378,16 +379,16 @@ select.ds-field__control { -webkit-appearance: menulist; appearance: auto; paddi
 .anatomy-copy { display: grid; gap: 1rem; }
 .anatomy-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.875rem; }
 .anatomy-legend li { display: flex; gap: 0.75rem; align-items: flex-start; }
-.anatomy-num { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); border: 2px solid var(--ink); display: grid; place-items: center; font-size: var(--type-caption-size); font-weight: 700; margin-top: 0.125rem; }
+.anatomy-num { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--support-2-soft); color: var(--accent-ink); border: 2px solid var(--accent-ink); display: grid; place-items: center; font-size: var(--type-caption-size); font-weight: 700; margin-top: 0.125rem; }
 .anatomy-legend p { color: var(--muted); }
 .anatomy-legend strong { color: var(--ink); }
-.callout { margin-top: 1.5rem; padding: 1rem 1.125rem; background: var(--paper-raised); border: 1px solid var(--border); border-radius: var(--radius-card); display: grid; gap: 0.5rem; }
-.callout__eyebrow { color: var(--accent-strong); display: flex; align-items: center; gap: 0.375rem; }
-.callout__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+.callout { margin-top: 1.5rem; padding: 1rem 1.125rem; background: var(--support-2-soft); color: var(--accent-ink); border: 1px solid var(--border); border-radius: var(--radius-card); display: grid; gap: 0.5rem; }
+.callout__eyebrow { color: var(--accent-ink); display: flex; align-items: center; gap: 0.375rem; }
+.callout__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--support-1); flex: 0 0 auto; }
 .annot-card { overflow: visible; position: relative; }
 .annot-card:hover { transform: none; box-shadow: none; }
 .annot-row { position: relative; display: grid; gap: 0.375rem; }
-.anatomy-marker { position: absolute; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); border: 2px solid var(--ink); display: grid; place-items: center; font-size: var(--type-caption-size); font-weight: 700; z-index: 2; }
+.anatomy-marker { position: absolute; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--support-2-soft); color: var(--accent-ink); border: 2px solid var(--accent-ink); display: grid; place-items: center; font-size: var(--type-caption-size); font-weight: 700; z-index: 2; }
 .anatomy-marker--1 { top: -0.75rem; left: 1rem; }
 .anatomy-marker--2 { right: -1.5rem; top: 50%; transform: translateY(-50%); }
 .anatomy-marker--3 { left: -1.5rem; top: 50%; transform: translateY(-50%); }
@@ -400,7 +401,7 @@ select.ds-field__control { -webkit-appearance: menulist; appearance: auto; paddi
 .src-badge__code { font-weight: 700; }
 .mini-badge { display: inline-flex; align-items: center; padding: 0.1875rem 0.625rem; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--paper); color: var(--muted); font-size: var(--type-caption-size); font-weight: 600; line-height: 1.4; }
 .mini-badge--ruleset { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.mini-badge--type { background: var(--accent-soft); border-color: var(--accent-strong); color: var(--accent-strong); }
+.mini-badge--type { background: var(--support-1-soft); border-color: var(--border); color: var(--accent-ink); }
 .feat-card, .bg-card { position: relative; display: flex; flex-direction: column; background: var(--paper-raised); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 1.125rem; overflow: hidden; transition: transform var(--motion-duration-base) var(--motion-ease-out), border-color var(--motion-duration-fast) var(--motion-ease-out), box-shadow var(--motion-duration-base) var(--motion-ease-out); }
 .feat-card:hover, .bg-card:hover { border-color: var(--accent-strong); transform: translateY(-1px); box-shadow: var(--shadow-soft); }
 .feat-card:focus-within, .bg-card:focus-within { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
@@ -428,12 +429,12 @@ select.ds-field__control { -webkit-appearance: menulist; appearance: auto; paddi
 .inline-feat-link { font: inherit; font-weight: 700; color: var(--accent-strong); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; border-radius: var(--radius-sm); }
 .inline-feat-link:hover { color: var(--ink); }
 .inline-feat-link:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
-.trait-chip { display: inline-flex; align-items: center; padding: 0.125rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: var(--type-caption-size); line-height: 1.4; background: var(--paper); color: var(--ink); }
+.trait-chip { display: inline-flex; align-items: center; padding: 0.125rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: var(--type-caption-size); line-height: 1.4; background: var(--support-2-soft); color: var(--accent-ink); }
 .chip-row { display: flex; flex-wrap: wrap; gap: 0.375rem; }
 .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .pips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; width: 100%; }
 .pip { display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-body); font-size: var(--type-caption-size); font-weight: 700; letter-spacing: 0.02em; line-height: 1; padding: 0.375rem 0.125rem; min-height: 1.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--muted); background: transparent; }
-.pip.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pip.is-on { background: var(--support-1-soft); color: var(--accent-ink); border-color: var(--border); }
 .pips--lg { gap: 0.375rem; }
 .pips--lg .pip { font-size: var(--type-body-sm-size); min-height: 2.5rem; border-radius: var(--radius-card); padding: 0.5rem 0.125rem; }
 .ability-summary { font-size: var(--type-body-sm-size); font-weight: 600; color: var(--ink); }
@@ -463,15 +464,15 @@ select.ds-field__control { -webkit-appearance: menulist; appearance: auto; paddi
 .ds-tablewrap:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 .ds-table { border-collapse: collapse; width: 100%; min-width: 52rem; font-size: var(--type-body-sm-size); color: var(--ink); background: var(--paper); }
 .ds-table caption { text-align: left; }
-.ds-table th { text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--type-eyebrow-size); font-weight: 600; color: var(--muted); background: var(--paper-raised); border-bottom: 1px solid var(--border); text-align: left; padding: 0.625rem 0.75rem; }
+.ds-table th { text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--type-eyebrow-size); font-weight: 600; color: var(--accent-ink); background: var(--support-1-soft); border-bottom: 1px solid var(--border); text-align: left; padding: 0.625rem 0.75rem; }
 .ds-table td { padding: 0.625rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
 .ds-table tbody tr:last-child td { border-bottom: 0; }
 .ds-table tbody tr:hover { background: var(--paper-raised); }
 .ds-table__sort { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; margin-block: -0.5rem; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; border-radius: var(--radius-sm); }
-.ds-table__sort:hover { color: var(--accent-strong); }
+.ds-table__sort:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
 .ds-table__sort:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 .ds-table__sort .icon { width: 14px; height: 14px; opacity: 0.6; }
-.ds-table th[aria-sort] .ds-table__sort { color: var(--accent-strong); }
+.ds-table th[aria-sort] .ds-table__sort { color: var(--accent-ink); font-weight: 700; }
 .ds-table th[aria-sort] .ds-table__sort .icon { opacity: 1; }
 .ds-table__openlink { font: inherit; font-size: var(--type-body-sm-size); font-weight: 600; color: var(--ink); background: none; border: 0; padding: 0; min-height: 2.75rem; display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; border-radius: var(--radius-sm); text-align: left; }
 .ds-table__openlink:hover { color: var(--accent-strong); }
@@ -484,7 +485,7 @@ dialog.ds-modal { padding: 0; border: none; background: transparent; color: var(
 dialog.ds-modal::backdrop { background-color: var(--paper-900); background-color: color-mix(in srgb, var(--paper-900) 55%, transparent); }
 .dialog__panel { width: min(38rem, calc(100vw - 2rem)); margin: auto; background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius-slab); box-shadow: var(--shadow-soft); overflow: hidden; }
 .dialog__scroll { max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; border-radius: inherit; }
-.dialog__spine { display: block; height: 6px; background: var(--accent-strong); }
+.dialog__spine { display: block; height: 6px; background: var(--support-1-soft); }
 .dialog__head { position: sticky; top: 0; z-index: 3; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem 0.75rem; background: var(--paper); border-bottom: 1px solid var(--border); }
 .dialog__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .dialog-title { font-size: var(--type-h2-size); margin-top: 0.5rem; }
@@ -517,7 +518,7 @@ dialog.ds-modal::backdrop { background-color: var(--paper-900); background-color
 
 /* ============ State / footer ============ */
 .ds-state { border: 1px dashed var(--border); border-radius: var(--radius-slab); background: var(--paper); display: grid; justify-items: center; text-align: center; gap: 0.75rem; padding: 3rem 1.5rem; margin-top: 1.5rem; }
-.ds-state__chip { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--paper-raised); border: 1px solid var(--border); color: var(--muted); }
+.ds-state__chip { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--support-1-soft); border: 1px solid var(--border); color: var(--accent-ink); }
 .ds-state__body { color: var(--muted); max-width: 55ch; }
 .state-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
 .sitefoot { border-top: 1px solid var(--border); margin-top: 3rem; }
